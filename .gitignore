@@ -1,0 +1,9 @@
+# Folder hasil build
+/build/
+/dist/
+
+# Pengaturan pribadi NetBeans
+/nbproject/private/
+
+# File hasil kompilasi Java
+*.class
