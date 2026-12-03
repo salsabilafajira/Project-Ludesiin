@@ -30,11 +30,6 @@ public class User {
     // Class lain tidak bisa sembarangan mengubah atribut
     // secara langsung. Untuk mengaksesnya digunakan getter
     // dan setter.
-    //
-    // Tujuan enkapsulasi:
-    // 1. Melindungi data agar tidak diakses sembarangan.
-    // 2. Mengontrol proses perubahan nilai atribut.
-    // 3. Membuat kode lebih terstruktur dan aman.
 
     // TIPE DATA PRIMITIF:
     // int adalah tipe data primitif untuk menyimpan bilangan bulat.
@@ -44,15 +39,16 @@ public class User {
     // TIPE DATA REFERENSI:
     // String merupakan tipe data referensi yang digunakan
     // untuk menyimpan teks.
-    // Variabel name menyimpan nama pengguna.
+    // Variabel name menyimpan nama lengkap pengguna.
+    // Nama lengkap juga digunakan sebagai identitas login.
     private String name;
 
-    // Variabel email menyimpan alamat email pengguna.
-    private String email;
+    // Variabel phone menyimpan nomor HP pengguna.
+    // Nomor HP digunakan sebagai informasi kontak pengguna.
+    private String phone;
 
     // Variabel password menyimpan password pengguna.
-    // Dalam aplikasi sebenarnya, password harus di-hash
-    // sebelum disimpan ke database.
+    // Password harus di-hash sebelum disimpan ke database.
     private String password;
 
     // Variabel role menyimpan jenis akun pengguna.
@@ -79,10 +75,10 @@ public class User {
     //
     // Contoh pemanggilan:
     // User pengguna1 = new User(
-    //     1, "Salsa", "salsa@gmail.com", "12345", "OWNER"
+    //     1, "Salsa", "081234567890", "password", "OWNER"
     // );
 
-    public User(int id, String name, String email,
+    public User(int id, String name, String phone,
                 String password, String role) {
 
         // KATA KUNCI this:
@@ -96,8 +92,8 @@ public class User {
         // Memberikan nilai parameter name ke atribut name.
         this.name = name;
 
-        // Memberikan nilai parameter email ke atribut email.
-        this.email = email;
+        // Memberikan nilai parameter phone ke atribut phone.
+        this.phone = phone;
 
         // Memberikan nilai parameter password ke atribut password.
         this.password = password;
@@ -133,14 +129,14 @@ public class User {
 
     public String getName() {
 
-        // Mengembalikan nama pengguna.
+        // Mengembalikan nama lengkap pengguna.
         return name;
     }
 
-    public String getEmail() {
+    public String getPhone() {
 
-        // Mengembalikan email pengguna.
-        return email;
+        // Mengembalikan nomor HP pengguna.
+        return phone;
     }
 
     public String getPassword() {
@@ -182,20 +178,21 @@ public class User {
 
     public void setName(String name) {
 
-        // Mengubah nama pengguna.
+        // Mengubah nama lengkap pengguna.
         this.name = name;
     }
 
-    public void setEmail(String email) {
+    public void setPhone(String phone) {
 
-        // Mengubah email pengguna.
-        this.email = email;
+        // Mengubah nomor HP pengguna.
+        this.phone = phone;
     }
 
     public void setPassword(String password) {
 
         // Mengubah password pengguna.
-        // Nantinya perubahan password perlu melalui proses hash.
+        // Perubahan password perlu melalui proses hash
+        // sebelum disimpan ke database.
         this.password = password;
     }
 
@@ -224,11 +221,11 @@ public class User {
         // Menampilkan ID pengguna.
         System.out.println("ID       : " + id);
 
-        // Menampilkan nama pengguna.
+        // Menampilkan nama lengkap pengguna.
         System.out.println("Nama     : " + name);
 
-        // Menampilkan email pengguna.
-        System.out.println("Email    : " + email);
+        // Menampilkan nomor HP pengguna.
+        System.out.println("No. HP   : " + phone);
 
         // Menampilkan role atau jenis akun pengguna.
         System.out.println("Role     : " + role);

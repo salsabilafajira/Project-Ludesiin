@@ -38,7 +38,7 @@ public class DonationStructureService {
 
         // Query SQL untuk mengambil seluruh kolom yang dibutuhkan.
         String sql = "SELECT id, owner_id, donation_code, food_name, "
-                + "quantity, expiry_date, status FROM donations";
+                + "quantity,expired_date, status FROM donations";
 
         // Membuka koneksi database menggunakan class DatabaseConnection.
         try (Connection connection = DatabaseConnection.getConnection()) {

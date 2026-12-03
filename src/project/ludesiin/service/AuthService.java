@@ -69,7 +69,6 @@ public class AuthService {
     //
     // Parameter:
     // name     = nama pengguna.
-    // email    = email pengguna.
     // password = password yang dimasukkan pengguna.
     // role     = OWNER atau RECIPIENT.
     //
@@ -77,14 +76,11 @@ public class AuthService {
     // true  = registrasi berhasil.
     // false = registrasi gagal.
 
-    public boolean register(String name, String email,
-                            String password, String role) {
+    public boolean register(String name, String password, String role) {
 
         // Memeriksa agar tidak ada input yang kosong.
-        if (name == null || email == null ||
-            password == null || role == null ||
-            name.isBlank() || email.isBlank() ||
-            password.isBlank() || role.isBlank()) {
+        if (name == null || password == null || role == null ||
+            name.isBlank() || password.isBlank() || role.isBlank()) {
 
             System.out.println("Semua data wajib diisi!");
             return false;
@@ -92,9 +88,6 @@ public class AuthService {
 
         // Menghapus spasi di awal dan akhir nama.
         name = name.trim();
-
-        // Menghapus spasi dan menyeragamkan email menjadi huruf kecil.
-        email = email.trim().toLowerCase();
 
         // Menyeragamkan role menjadi huruf kapital.
         role = role.trim().toUpperCase();
@@ -132,8 +125,8 @@ public class AuthService {
         // Kolom id dan created_at tidak perlu diisi karena
         // database mengaturnya secara otomatis.
         String sql = "INSERT INTO users "
-                + "(name, email, password, role) "
-                + "VALUES (?, ?, ?, ?)";
+                + "(name, password, role) "
+                + "VALUES (?, ?, ?)";
 
         // try-with-resources akan menutup koneksi dan statement
         // secara otomatis setelah proses selesai.
@@ -152,14 +145,11 @@ public class AuthService {
                 // Mengisi parameter pertama dengan nama.
                 statement.setString(1, name);
 
-                // Mengisi parameter kedua dengan email.
-                statement.setString(2, email);
+                // Mengisi parameter kedua dengan password hash.
+                statement.setString(2, hashedPassword);
 
-                // Mengisi parameter ketiga dengan password hash.
-                statement.setString(3, hashedPassword);
-
-                // Mengisi parameter keempat dengan role.
-                statement.setString(4, role);
+                // Mengisi parameter ketiga dengan role.
+                statement.setString(3, role);
 
                 // Menjalankan perintah INSERT ke database.
                 int result = statement.executeUpdate();
@@ -175,10 +165,10 @@ public class AuthService {
         } catch (SQLException e) {
 
             // Error code 1062 pada MySQL berarti data duplikat.
-            // Contohnya email yang sudah digunakan.
+            // Contohnya nama pengguna yang sudah digunakan.
             if (e.getErrorCode() == 1062) {
 
-                System.out.println("Email sudah terdaftar!");
+                System.out.println("Nama sudah terdaftar!");
 
             } else {
 
@@ -196,32 +186,32 @@ public class AuthService {
     // 3. METHOD LOGIN
     // ======================================================
 
-    // Method login digunakan untuk memeriksa email dan password.
+    // Method login digunakan untuk memeriksa nama dan password.
     //
     // Parameter:
-    // email    = email yang dimasukkan pengguna.
+    // name     = nama yang dimasukkan pengguna.
     // password = password yang dimasukkan pengguna.
     //
     // Return:
     // User = jika login berhasil.
     // null = jika login gagal.
 
-    public User login(String email, String password) {
+    public User login(String name, String password) {
 
-        // Memeriksa apakah email atau password kosong.
-        if (email == null || password == null ||
-            email.isBlank() || password.isBlank()) {
+        // Memeriksa apakah nama atau password kosong.
+        if (name == null || password == null ||
+            name.isBlank() || password.isBlank()) {
 
-            System.out.println("Email dan password wajib diisi!");
+            System.out.println("Nama dan password wajib diisi!");
             return null;
         }
 
-        // Menyeragamkan email agar pencarian lebih konsisten.
-        email = email.trim().toLowerCase();
+        // Membersihkan spasi di awal dan akhir nama.
+        name = name.trim();
 
-        // Perintah SQL untuk mencari pengguna berdasarkan email.
-        String sql = "SELECT id, name, email, password, role "
-                + "FROM users WHERE email = ?";
+        // Perintah SQL untuk mencari pengguna berdasarkan nama.
+        String sql = "SELECT id, name, phone, password, role "
+                + "FROM users WHERE name = ?";
 
         try (Connection connection =
                      DatabaseConnection.getConnection()) {
@@ -235,13 +225,13 @@ public class AuthService {
             try (PreparedStatement statement =
                          connection.prepareStatement(sql)) {
 
-                // Mengisi parameter email pada query.
-                statement.setString(1, email);
+                // Mengisi parameter nama pada query.
+                statement.setString(1, name);
 
                 // Menjalankan query dan menyimpan hasilnya.
                 try (ResultSet result = statement.executeQuery()) {
 
-                    // Memeriksa apakah email ditemukan.
+                    // Memeriksa apakah nama ditemukan.
                     if (result.next()) {
 
                         // Mengambil password hash dari database.
@@ -256,10 +246,10 @@ public class AuthService {
                             int id = result.getInt("id");
 
                             // Mengambil nama pengguna.
-                            String name = result.getString("name");
+                            String userName = result.getString("name");
 
-                            // Mengambil email pengguna.
-                            String userEmail = result.getString("email");
+                            // Mengambil nomor HP pengguna.
+                            String phone = result.getString("phone");
 
                             // Mengambil role pengguna.
                             String role = result.getString("role");
@@ -269,8 +259,8 @@ public class AuthService {
                             // agar hash tidak ikut terekspos.
                             User user = new User(
                                     id,
-                                    name,
-                                    userEmail,
+                                    userName,
+                                    phone,
                                     "",
                                     role
                             );
@@ -289,8 +279,8 @@ public class AuthService {
 
                     } else {
 
-                        // Email tidak ditemukan.
-                        System.out.println("Email tidak terdaftar!");
+                        // Nama tidak ditemukan.
+                        System.out.println("Nama tidak terdaftar!");
                         return null;
                     }
                 }

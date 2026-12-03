@@ -8,14 +8,124 @@ package view;
  *
  * @author Lenovo Thinkpad
  */
+import project.ludesiin.model.User;
+import project.ludesiin.database.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 public class C__RiwayatPemilik extends javax.swing.JPanel {
 
     /**
      * Creates new form C__RiwayatPemilik
      */
-    public C__RiwayatPemilik() {
-        initComponents();
+   // Menyimpan data pengguna yang sedang login.
+private User pengguna;
+
+// Constructor tanpa data pengguna.
+public C__RiwayatPemilik() {
+    this(null);
+}
+
+// Constructor dengan data pengguna.
+public C__RiwayatPemilik(User pengguna) {
+    initComponents();
+
+    // Menyimpan identitas pemilik resto.
+    this.pengguna = pengguna;
+
+    // Mengambil data riwayat donasi.
+    muatRiwayat();
+}
+
+// Method untuk mengambil data donasi dari database.
+public void muatRiwayat() {
+
+    // Memastikan data pengguna tersedia.
+    if (pengguna == null) {
+        return;
     }
+
+    // Membuat model tabel dengan enam kolom sesuai desain GUI.
+    DefaultTableModel model = new DefaultTableModel(
+            new Object[]{
+                "No",
+                "Tanggal",
+                "Nama Makanan",
+                "Kategori",
+                "Qty",
+                "Status"
+            }, 0
+    );
+
+    // Query untuk mengambil donasi milik pengguna yang sedang login.
+    String sql = "SELECT created_at, food_name, quantity, status "
+            + "FROM donations "
+            + "WHERE owner_id = ? "
+            + "ORDER BY created_at DESC";
+
+    try (
+            // Membuka koneksi database.
+            Connection conn = DatabaseConnection.getConnection();
+
+            // Menyiapkan query SQL.
+            PreparedStatement ps = conn.prepareStatement(sql)
+    ) {
+
+        // Mengisi parameter owner_id berdasarkan pengguna yang login.
+        ps.setInt(1, pengguna.getId());
+
+        // Menjalankan query.
+        try (ResultSet rs = ps.executeQuery()) {
+
+            // Nomor urut pada tabel.
+            int nomor = 1;
+
+            // Membaca setiap data donasi.
+            while (rs.next()) {
+
+                // Mengambil tanggal donasi.
+                String tanggal = rs.getString("created_at");
+
+                // Mengambil nama makanan.
+                String namaMakanan = rs.getString("food_name");
+
+                // Mengambil jumlah makanan.
+                int jumlah = rs.getInt("quantity");
+
+                // Mengambil status donasi.
+                String status = rs.getString("status");
+
+                // Menambahkan data ke tabel.
+                model.addRow(new Object[]{
+                    nomor,
+                    tanggal,
+                    namaMakanan,
+                    "-", // Kategori belum tersedia di tabel donations.
+                    jumlah,
+                    status
+                });
+
+                nomor++;
+            }
+        }
+
+        // Memasang model tabel yang sudah berisi data.
+        jTable2.setModel(model);
+
+    } catch (SQLException e) {
+
+        // Menampilkan pesan jika pengambilan data gagal.
+        JOptionPane.showMessageDialog(this,
+                "Gagal mengambil riwayat donasi: " + e.getMessage(),
+                "Kesalahan Database",
+                JOptionPane.ERROR_MESSAGE);
+
+        e.printStackTrace();
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.

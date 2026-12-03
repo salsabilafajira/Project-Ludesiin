@@ -55,7 +55,6 @@ public class AuthTest {
         // Nilai false berarti registrasi gagal.
         boolean registerBerhasil = authService.register(
                 name,
-                email,
                 password,
                 role
         );

@@ -50,7 +50,7 @@ public class DonationService {
         // menggunakan PreparedStatement.
         String sql = "INSERT INTO donations "
                 + "(owner_id, donation_code, food_name, "
-                + "quantity, expiry_date, status) "
+                + "quantity, expired_date, status) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
 
         // try-with-resources otomatis menutup koneksi

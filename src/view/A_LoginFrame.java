@@ -3,6 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+// Menghubungkan halaman Login dengan proses autentikasi
+
+import project.ludesiin.service.AuthService;
+
+// Mengambil data pengguna yang berhasil login
+import project.ludesiin.model.User;
+
+// Menampilkan pesan informasi, peringatan, dan error
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -13,74 +22,71 @@ public class A_LoginFrame extends javax.swing.JFrame {
     /**
      * Creates new form LoginFrame
      */
-   
-public A_LoginFrame() {
-    // Memanggil komponen GUI yang dibuat oleh NetBeans
-    initComponents();
+    public A_LoginFrame() {
 
-    //MENAMPILKAN GAMBAR
-    // Mengecek apakah file gambar tersedia di folder project
-    java.io.File fileGambar = new java.io.File(
-            "src/images/ilustrasi-donasi.png"
-    );
+        // Memanggil komponen GUI yang dibuat oleh NetBeans
+        initComponents();
 
-    // Menampilkan hasil pengecekan file
-    System.out.println("File tersedia: " + fileGambar.exists());
+        // Mengosongkan input username
+        jTextField1.setText("");
 
-    // Menampilkan lokasi lengkap file
-    System.out.println("Lokasi file: " + fileGambar.getAbsolutePath());
+        // Mengosongkan input password bawaan NetBeans
+        jPasswordField1.setText("");
 
-    // Mengambil lokasi gambar dari folder resources
-    java.net.URL lokasiGambar = getClass().getResource(
-            "/images/ilustrasi-donasi.png"
-    );
+        // Menentukan pilihan role awal sebagai OWNER
+        jToggleButton1.setSelected(true);
+        jToggleButton2.setSelected(false);
 
-    // Menampilkan lokasi gambar yang ditemukan
-    System.out.println("Lokasi gambar: " + lokasiGambar);
+        // Memuat gambar ilustrasi
+        java.net.URL lokasiGambar = getClass().getResource(
+                "/images/ilustrasi-donasi.png"
+        );
 
-    // Memeriksa apakah gambar berhasil ditemukan
-    if (lokasiGambar == null) {
-        System.out.println("Gambar tidak ditemukan!");
-        return;
+        // Memeriksa apakah gambar berhasil ditemukan
+        if (lokasiGambar != null) {
+
+            // Membaca gambar asli
+            java.awt.Image gambar = new javax.swing.ImageIcon(
+                    lokasiGambar
+            ).getImage();
+
+            // Menentukan batas maksimal ukuran gambar
+            int lebarMaksimal = 195;
+            int tinggiMaksimal = 165;
+
+            // Mengambil ukuran asli gambar
+            int lebarAsli = gambar.getWidth(null);
+            int tinggiAsli = gambar.getHeight(null);
+
+            // Menghitung skala agar gambar tidak terpotong
+            double skala = Math.min(
+                    (double) lebarMaksimal / lebarAsli,
+                    (double) tinggiMaksimal / tinggiAsli
+            );
+
+            // Menghitung ukuran gambar setelah diperkecil
+            int lebarBaru = (int) (lebarAsli * skala);
+            int tinggiBaru = (int) (tinggiAsli * skala);
+
+            // Memperkecil gambar dengan kualitas yang halus
+            java.awt.Image gambarKecil = gambar.getScaledInstance(
+                    lebarBaru,
+                    tinggiBaru,
+                    java.awt.Image.SCALE_SMOOTH
+            );
+
+            // Menampilkan gambar pada JLabel
+            lblLogo.setIcon(new javax.swing.ImageIcon(gambarKecil));
+
+            // Mengatur posisi gambar di tengah JLabel
+            lblLogo.setHorizontalAlignment(javax.swing.JLabel.CENTER);
+            lblLogo.setVerticalAlignment(javax.swing.JLabel.CENTER);
+
+        } else {
+            // Menampilkan pesan jika gambar tidak ditemukan
+            System.out.println("Gambar ilustrasi tidak ditemukan!");
+        }
     }
-
-    // Membaca gambar asli
-    java.awt.Image gambar = new javax.swing.ImageIcon(
-            lokasiGambar
-    ).getImage();
-
-    // Mengatur batas maksimal ukuran gambar
-    int lebarMaksimal = 195;
-    int tinggiMaksimal = 165;
-
-    // Mengambil ukuran asli gambar
-    int lebarAsli = gambar.getWidth(null);
-    int tinggiAsli = gambar.getHeight(null);
-
-    // Menghitung skala agar gambar tidak terpotong
-    double skala = Math.min(
-            (double) lebarMaksimal / lebarAsli,
-            (double) tinggiMaksimal / tinggiAsli
-    );
-
-    // Menghitung ukuran gambar setelah diperkecil
-    int lebarBaru = (int) (lebarAsli * skala);
-    int tinggiBaru = (int) (tinggiAsli * skala);
-
-    // Memperkecil gambar tanpa mengubah perbandingan ukurannya
-    java.awt.Image gambarKecil = gambar.getScaledInstance(
-            lebarBaru,
-            tinggiBaru,
-            java.awt.Image.SCALE_SMOOTH
-    );
-
-    // Memasang gambar pada JLabel
-    lblLogo.setIcon(new javax.swing.ImageIcon(gambarKecil));
-
-    // Mengatur posisi gambar di tengah JLabel
-    lblLogo.setHorizontalAlignment(javax.swing.JLabel.CENTER);
-    lblLogo.setVerticalAlignment(javax.swing.JLabel.CENTER);
-}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -168,7 +174,7 @@ public A_LoginFrame() {
         jLabel1.setText("Password");
 
         jLabel2.setForeground(new java.awt.Color(53, 96, 63));
-        jLabel2.setText("Username / Email");
+        jLabel2.setText("Username ");
 
         jButton1.setBackground(new java.awt.Color(46, 107, 63));
         jButton1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -343,7 +349,8 @@ public A_LoginFrame() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jToggleButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton2ActionPerformed
-        // TODO add your handling code here:
+        // Memilih role RECIPIENT
+        pilihRecipient();
     }//GEN-LAST:event_jToggleButton2ActionPerformed
 
     private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
@@ -351,12 +358,178 @@ public A_LoginFrame() {
     }//GEN-LAST:event_jPasswordField1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        // Membuka halaman registrasi
+        B_RegisterFrame registerFrame = new B_RegisterFrame();
+
+        // Menampilkan halaman registrasi
+        registerFrame.setVisible(true);
+
+        // Menutup halaman login
+        this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        // Menjalankan proses login
+        prosesLogin();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    // ==========================================================
+// METHOD MEMILIH ROLE PENGGUNA
+// ==========================================================
+// Method ini digunakan ketika pengguna memilih OWNER
+    private void pilihOwner() {
+
+        // Mengaktifkan tombol Pemilik Resto
+        jToggleButton1.setSelected(true);
+
+        // Menonaktifkan tombol Penerima
+        jToggleButton2.setSelected(false);
+
+        // Mengatur warna tombol Pemilik Resto
+        jToggleButton1.setBackground(new java.awt.Color(46, 107, 63));
+        jToggleButton1.setForeground(java.awt.Color.WHITE);
+
+        // Mengatur warna tombol Penerima
+        jToggleButton2.setBackground(new java.awt.Color(236, 240, 214));
+        jToggleButton2.setForeground(new java.awt.Color(53, 96, 63));
+    }
+
+// ==========================================================
+// METHOD PROSES LOGIN
+// ==========================================================
+    private void prosesLogin() {
+
+        // Mengambil username dari input pengguna
+        String nama = jTextField1.getText().trim();
+
+        // Mengambil password dari JPasswordField
+        String password = new String(jPasswordField1.getPassword());
+
+        // Menentukan role berdasarkan tombol yang dipilih
+        String role;
+
+        if (jToggleButton1.isSelected()) {
+
+            // Jika Pemilik Resto dipilih, role adalah OWNER
+            role = "OWNER";
+
+        } else {
+
+            // Jika Penerima dipilih, role adalah RECIPIENT
+            role = "RECIPIENT";
+        }
+
+        // Memeriksa apakah username kosong
+        if (nama.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Username tidak boleh kosong!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            jTextField1.requestFocus();
+            return;
+        }
+
+        // Memeriksa apakah password kosong
+        if (password.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Password tidak boleh kosong!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            jPasswordField1.requestFocus();
+            return;
+        }
+
+        // Membuat objek AuthService untuk proses autentikasi
+        AuthService authService = new AuthService();
+
+        // Memeriksa username dan password melalui database
+        User pengguna = authService.login(nama, password);
+
+        // Memeriksa apakah pengguna ditemukan
+        if (pengguna == null) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Username atau password salah!",
+                    "Login Gagal",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            jPasswordField1.setText("");
+            jTextField1.requestFocus();
+
+            return;
+        }
+
+        // Memeriksa apakah role akun sesuai dengan pilihan pengguna
+        if (!pengguna.getRole().equalsIgnoreCase(role)) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Role akun tidak sesuai dengan pilihan login!",
+                    "Role Tidak Sesuai",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        // Menampilkan pesan jika login berhasil
+        JOptionPane.showMessageDialog(
+                this,
+                "Login berhasil!\nSelamat datang, "
+                + pengguna.getName() + "!",
+                "Login Berhasil",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+        // Memeriksa role pengguna yang berhasil login
+        if (pengguna.getRole().equalsIgnoreCase("OWNER")) {
+
+            // Membuat dashboard khusus pemilik resto
+            C_PemilikResto dashboard = new C_PemilikResto(pengguna);
+
+            // Menampilkan dashboard pemilik resto
+            dashboard.setVisible(true);
+
+            // Menutup halaman login
+            this.dispose();
+
+        } else if (pengguna.getRole().equalsIgnoreCase("RECIPIENT")) {
+
+            // Dashboard penerima akan dihubungkan setelah class-nya siap
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Login penerima berhasil!\nDashboard penerima belum dihubungkan.",
+                    "Login Berhasil",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
+    }
+
+// Method ini digunakan ketika pengguna memilih RECIPIENT
+    private void pilihRecipient() {
+
+        // Mengaktifkan tombol Penerima
+        jToggleButton2.setSelected(true);
+
+        // Menonaktifkan tombol Pemilik Resto
+        jToggleButton1.setSelected(false);
+
+        // Mengatur warna tombol Penerima
+        jToggleButton2.setBackground(new java.awt.Color(46, 107, 63));
+        jToggleButton2.setForeground(java.awt.Color.WHITE);
+
+        // Mengatur warna tombol Pemilik Resto
+        jToggleButton1.setBackground(new java.awt.Color(236, 240, 214));
+        jToggleButton1.setForeground(new java.awt.Color(53, 96, 63));
+    }
 
     /**
      * @param args the command line arguments

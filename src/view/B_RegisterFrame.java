@@ -3,13 +3,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+// Mengimpor AuthService untuk menjalankan proses registrasi.
+
+import project.ludesiin.service.AuthService;
+
+// Mengimpor User untuk menggunakan data pengguna jika diperlukan.
+import project.ludesiin.model.User;
+
+// Mengimpor JOptionPane untuk menampilkan pesan kepada pengguna.
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author Lenovo Thinkpad
  */
 public class B_RegisterFrame extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(B_RegisterFrame.class.getName());
 
     /**
@@ -17,94 +26,104 @@ public class B_RegisterFrame extends javax.swing.JFrame {
      */
     public B_RegisterFrame() {
         initComponents();
-        
-        //MENGATUR GAMBAR
-        // Mengecek apakah file gambar tersedia di folder project
+
+        // ======================================================
+        // 1. MENGATUR GAMBAR
+        // ======================================================
+        // Mengecek apakah file gambar tersedia.
         java.io.File fileGambar = new java.io.File(
                 "src/images/ilustrasi-donasi.png"
         );
 
-        // Menampilkan hasil pengecekan file
         System.out.println("File tersedia: " + fileGambar.exists());
-
-        // Menampilkan lokasi lengkap file
         System.out.println("Lokasi file: " + fileGambar.getAbsolutePath());
 
-        // Mengambil lokasi gambar dari folder resources
+        // Mengambil lokasi gambar dari folder resources.
         java.net.URL lokasiGambar = getClass().getResource(
                 "/images/ilustrasi-donasi.png"
         );
 
-        // Menampilkan lokasi gambar yang ditemukan
         System.out.println("Lokasi gambar: " + lokasiGambar);
 
-        // Memeriksa apakah gambar berhasil ditemukan
-        if (lokasiGambar == null) {
+        // Memeriksa apakah gambar berhasil ditemukan.
+        if (lokasiGambar != null) {
+
+            // Membaca gambar asli.
+            java.awt.Image gambar = new javax.swing.ImageIcon(
+                    lokasiGambar
+            ).getImage();
+
+            // Mengatur batas maksimal ukuran gambar.
+            int lebarMaksimal = 195;
+            int tinggiMaksimal = 165;
+
+            // Mengambil ukuran asli gambar.
+            int lebarAsli = gambar.getWidth(null);
+            int tinggiAsli = gambar.getHeight(null);
+
+            // Menghitung skala agar gambar tidak terpotong.
+            double skala = Math.min(
+                    (double) lebarMaksimal / lebarAsli,
+                    (double) tinggiMaksimal / tinggiAsli
+            );
+
+            // Menghitung ukuran gambar setelah diperkecil.
+            int lebarBaru = (int) (lebarAsli * skala);
+            int tinggiBaru = (int) (tinggiAsli * skala);
+
+            // Memperkecil gambar tanpa mengubah perbandingan ukurannya.
+            java.awt.Image gambarKecil = gambar.getScaledInstance(
+                    lebarBaru,
+                    tinggiBaru,
+                    java.awt.Image.SCALE_SMOOTH
+            );
+
+            // Memasang gambar pada JLabel.
+            lblLogo.setIcon(new javax.swing.ImageIcon(gambarKecil));
+
+            // Mengatur posisi gambar di tengah JLabel.
+            lblLogo.setHorizontalAlignment(javax.swing.JLabel.CENTER);
+            lblLogo.setVerticalAlignment(javax.swing.JLabel.CENTER);
+
+        } else {
             System.out.println("Gambar tidak ditemukan!");
-            return;
         }
 
-        // Membaca gambar asli
-        java.awt.Image gambar = new javax.swing.ImageIcon(
-                lokasiGambar
-        ).getImage();
-
-        // Mengatur batas maksimal ukuran gambar
-        int lebarMaksimal = 195;
-        int tinggiMaksimal = 165;
-
-        // Mengambil ukuran asli gambar
-        int lebarAsli = gambar.getWidth(null);
-        int tinggiAsli = gambar.getHeight(null);
-
-        // Menghitung skala agar gambar tidak terpotong
-        double skala = Math.min(
-                (double) lebarMaksimal / lebarAsli,
-                (double) tinggiMaksimal / tinggiAsli
-        );
-
-        // Menghitung ukuran gambar setelah diperkecil
-        int lebarBaru = (int) (lebarAsli * skala);
-        int tinggiBaru = (int) (tinggiAsli * skala);
-
-        // Memperkecil gambar tanpa mengubah perbandingan ukurannya
-        java.awt.Image gambarKecil = gambar.getScaledInstance(
-                lebarBaru,
-                tinggiBaru,
-                java.awt.Image.SCALE_SMOOTH
-        );
-
-        // Memasang gambar pada JLabel
-        lblLogo.setIcon(new javax.swing.ImageIcon(gambarKecil));
-
-        // Mengatur posisi gambar di tengah JLabel
-        lblLogo.setHorizontalAlignment(javax.swing.JLabel.CENTER);
-        lblLogo.setVerticalAlignment(javax.swing.JLabel.CENTER);
-
-        //MENYEMBUNYIKAN BIODATA PEMILIK RESTO
-        // Menjadikan Pemilik Resto sebagai pilihan awal
+        // ======================================================
+        // 2. MENGATUR ROLE PENGGUNA
+        // ======================================================
+        // Menjadikan Pemilik Resto sebagai pilihan awal.
         rbPemilik.setSelected(true);
 
-        // Menampilkan biodata resto karena role awal adalah Pemilik Resto
+        // Menampilkan biodata resto karena role awal adalah OWNER.
         panelBiodataResto.setVisible(true);
 
-        // Ketika Pemilik Resto dipilih, panel biodata akan muncul
+        // Ketika Pemilik Resto dipilih, panel biodata akan muncul.
         rbPemilik.addActionListener(e -> {
             panelBiodataResto.setVisible(true);
-
-            // Memperbarui tampilan form setelah panel ditampilkan
             panelBiodataResto.getParent().revalidate();
             panelBiodataResto.getParent().repaint();
         });
 
-        // Ketika Penerima dipilih, panel biodata akan disembunyikan
+        // Ketika Penerima dipilih, panel biodata akan disembunyikan.
         rbPenerima.addActionListener(e -> {
             panelBiodataResto.setVisible(false);
-
-            // Memperbarui tampilan form setelah panel disembunyikan
             panelBiodataResto.getParent().revalidate();
             panelBiodataResto.getParent().repaint();
         });
+
+        // ======================================================
+        // 3. MENGATUR PASSWORD
+        // ======================================================
+        // Menghapus teks bawaan dari komponen JPasswordField.
+        Password.setText("");
+
+        // ======================================================
+        // 4. MENGHUBUNGKAN TOMBOL DAFTAR
+        // ======================================================
+        // Menjalankan method prosesRegistrasi()
+        // ketika tombol DAFTAR ditekan.
+        jButton1.addActionListener(e -> prosesRegistrasi());
     }
 
     /**
@@ -415,6 +434,124 @@ public class B_RegisterFrame extends javax.swing.JFrame {
     private void NamaLengkapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NamaLengkapActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_NamaLengkapActionPerformed
+
+// ==========================================================
+// METHOD PROSES REGISTRASI
+// ==========================================================
+// Method ini digunakan untuk mengambil data dari form
+// kemudian mengirimkannya ke AuthService untuk disimpan
+// ke dalam database.
+    private void prosesRegistrasi() {
+
+        // Mengambil nama lengkap dari JTextField.
+        String name = NamaLengkap.getText().trim();
+
+        // Mengambil password dari JPasswordField.
+        String password = new String(Password.getPassword());
+
+        // Variabel untuk menyimpan pilihan role pengguna.
+        String role;
+
+        // Memeriksa apakah pengguna memilih Pemilik Resto.
+        if (rbPemilik.isSelected()) {
+
+            role = "OWNER";
+
+            // Memeriksa apakah pengguna memilih Penerima.
+        } else if (rbPenerima.isSelected()) {
+
+            role = "RECIPIENT";
+
+        } else {
+
+            // Jika belum memilih role, tampilkan pesan.
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Silakan pilih jenis akun terlebih dahulu!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        // ======================================================
+        // VALIDASI INPUT
+        // ======================================================
+        // Memeriksa apakah nama masih kosong.
+        if (name.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Nama lengkap wajib diisi!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            NamaLengkap.requestFocus();
+            return;
+        }
+
+        // Memeriksa apakah password masih kosong.
+        if (password.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Password wajib diisi!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            Password.requestFocus();
+            return;
+        }
+
+        // ======================================================
+        // PROSES REGISTRASI
+        // ======================================================
+        // Membuat objek AuthService untuk mengakses
+        // method register() yang terhubung dengan database.
+        AuthService authService = new AuthService();
+
+        // Mengirim nama, password, dan role ke AuthService.
+        boolean berhasil = authService.register(
+                name,
+                password,
+                role
+        );
+
+        // ======================================================
+        // HASIL REGISTRASI
+        // ======================================================
+        // Memeriksa apakah registrasi berhasil.
+        if (berhasil) {
+
+            // Menampilkan pesan bahwa akun berhasil dibuat.
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Registrasi berhasil!\nSilakan login menggunakan akun Anda.",
+                    "Registrasi Berhasil",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            // Membuka halaman Login.
+            new A_LoginFrame().setVisible(true);
+
+            // Menutup halaman Register.
+            this.dispose();
+
+        } else {
+
+            // Menampilkan pesan jika registrasi gagal.
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Registrasi gagal!\n"
+                    + "Periksa kembali data atau pastikan nama belum digunakan.",
+                    "Registrasi Gagal",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
 
     /**
      * @param args the command line arguments

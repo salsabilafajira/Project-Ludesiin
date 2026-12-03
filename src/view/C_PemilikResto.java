@@ -4,6 +4,7 @@
  */
 package view;
 
+import project.ludesiin.model.User;
 /**
  *
  * @author Lenovo Thinkpad
@@ -17,22 +18,47 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 public class C_PemilikResto extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(C_PemilikResto.class.getName());
     private CardLayout cardLayout;
     private int indexTerakhir = 0;
+    // Menyimpan data pengguna yang sedang login.
+// Data ini nantinya digunakan oleh halaman Input Barang dan Riwayat.
+    private User pengguna;
+    // Menyimpan panel riwayat agar bisa diperbarui setiap kali dibuka.
+    private C__RiwayatPemilik panelRiwayat;
     private final String[] menu = {"Dashboard", "Edit Profil", "Input Barang", "Notifikasi", "Riwayat", "Logout"};
     private final String[] kartu = {"dashboard", "profil", "input", "notif", "riwayat"};
-    
+
     /**
      * Creates new form DashboardPemilik
      */
-    
+// Constructor untuk membuka dashboard tanpa data pengguna.
     public C_PemilikResto() {
+        this(null);
+    }
+
+// Constructor untuk membuka dashboard dengan data pengguna yang login.
+    public C_PemilikResto(User pengguna) {
+        // Memanggil komponen GUI yang dibuat oleh NetBeans.
         initComponents();
+
+        // Menyimpan data pengguna ke atribut class.
+        this.pengguna = pengguna;
+
+        // Menempatkan jendela di tengah layar.
         setLocationRelativeTo(null);
-//        NamaResto.setText(namaResto);
+
+        // Memeriksa apakah data pengguna tersedia.
+        if (pengguna != null) {
+            // Menampilkan nama pengguna pada bagian header.
+            NamaResto.setText(pengguna.getName());
+        }
+
+        // Mengatur sistem perpindahan halaman.
         setupCardLayout();
+
+        // Mengatur menu navigasi dashboard.
         setupMenu();
     }
 
@@ -40,24 +66,38 @@ public class C_PemilikResto extends javax.swing.JFrame {
         cardLayout = new CardLayout();
         panelKonten.setLayout(cardLayout);
 
+        // Menambahkan halaman Dashboard Pemilik
         panelKonten.add(new C__DashboardPemilik(this), "dashboard");
-//        panelKonten.add(new C__EditProfilPemilik(),    "profil");
-        panelKonten.add(new C__InputBarangPemilik(),   "input");
-        panelKonten.add(new C__NotifikasiPemilik(),    "notif");
-        panelKonten.add(new C__RiwayatPemilik(),       "riwayat");
 
-        cardLayout.show(panelKonten, "dashboard");
+// Menambahkan halaman Edit Profil Pemilik
+        panelKonten.add(new C__EditProfilPemilik(this), "profil");
+
+// Menambahkan halaman Input Barang
+        // Mengirim data pengguna yang sedang login ke halaman Input Barang.
+        panelKonten.add(new C__InputBarangPemilik(pengguna), "input");
+
+// Menambahkan halaman Notifikasi
+        panelKonten.add(new C__NotifikasiPemilik(), "notif");
+
+// Membuat halaman riwayat dengan membawa data pengguna yang login.
+        panelRiwayat = new C__RiwayatPemilik(pengguna);
+        panelKonten.add(panelRiwayat, "riwayat");
     }
-    
+
     // Dipanggil panel lain untuk pindah halaman (index sesuai urutan menu)
     public void pindahKe(int index) {
         listMenu.setSelectedIndex(index);
     }
-    
+
     private void setupMenu() {
         listMenu.setModel(new AbstractListModel<String>() {
-            public int getSize() { return menu.length; }
-            public String getElementAt(int i) { return menu[i]; }
+            public int getSize() {
+                return menu.length;
+            }
+
+            public String getElementAt(int i) {
+                return menu[i];
+            }
         });
         listMenu.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         listMenu.setSelectedIndex(0);
@@ -74,25 +114,36 @@ public class C_PemilikResto extends javax.swing.JFrame {
                 lbl.setForeground(Color.WHITE);
                 lbl.setBorder(new EmptyBorder(0, 12, 0, 0));
                 lbl.setBackground(isSelected ? new Color(0x2E, 0x8B, 0x57)
-                                             : new Color(0x19, 0x66, 0x41));
+                        : new Color(0x19, 0x66, 0x41));
                 return lbl;
             }
         });
-        
+
         listMenu.addListSelectionListener(e -> {
-            if (e.getValueIsAdjusting()) return;
+            if (e.getValueIsAdjusting()) {
+                return;
+            }
             int idx = listMenu.getSelectedIndex();
-            if (idx == -1) return;
+            if (idx == -1) {
+                return;
+            }
 
             if (idx == 5) {
                 konfirmasiLogout();
             } else {
                 indexTerakhir = idx;
+
+                // Memperbarui tabel setiap kali pemilik membuka menu Riwayat.
+                if (idx == 4 && panelRiwayat != null) {
+                    panelRiwayat.muatRiwayat();
+                }
+
+                // Menampilkan halaman sesuai menu yang dipilih.
                 cardLayout.show(panelKonten, kartu[idx]);
             }
         });
     }
-    
+
     private void konfirmasiLogout() {
         int pilih = JOptionPane.showOptionDialog(this,
                 "Yakin nih mau logout?", "Logout",
@@ -106,7 +157,7 @@ public class C_PemilikResto extends javax.swing.JFrame {
             listMenu.setSelectedIndex(indexTerakhir);
         }
     }
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
