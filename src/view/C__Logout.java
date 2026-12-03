@@ -18,6 +18,11 @@ public class C__Logout extends javax.swing.JDialog {
     public C__Logout(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        
+        setTitle("Konfirmasi Logout"); // Judul jendela popup
+        setSize(430, 330); // Mengatur ukuran popup agar seluruh komponen terlihat
+        setResizable(false); // Mencegah ukuran popup diubah
+        setLocationRelativeTo(parent); // Memunculkan popup tepat di tengah halaman Penerima
     }
 
     /**
@@ -101,6 +106,31 @@ public class C__Logout extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+
+    private void EnggaDuluActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EnggaDuluActionPerformed
+        // Menutup dialog logout tanpa keluar dari akun
+        this.dispose();
+    }//GEN-LAST:event_EnggaDuluActionPerformed
+
+    private void YakinBangetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_YakinBangetActionPerformed
+        // Membuat halaman login baru
+        A_LoginFrame halamanLogin = new A_LoginFrame();
+
+        // Menampilkan halaman login di tengah layar
+        halamanLogin.setLocationRelativeTo(null);
+
+        // Membuka halaman login
+        halamanLogin.setVisible(true);
+
+        // Menutup halaman utama Penerima yang membuka popup ini
+        if (getOwner() != null) {
+            getOwner().dispose();
+        }
+
+        // Menutup popup logout
+        this.dispose();
+    }//GEN-LAST:event_YakinBangetActionPerformed
 
     /**
      * @param args the command line arguments

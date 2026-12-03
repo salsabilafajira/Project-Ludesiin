@@ -9,8 +9,9 @@ package view;
  * @author Lenovo Thinkpad
  */
 public class D__PopUpDetailMakanan extends javax.swing.JDialog {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(D__PopUpDetailMakanan.class.getName());
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger
+            .getLogger(D__PopUpDetailMakanan.class.getName());
 
     /**
      * Creates new form D__PopUpDetailMakanan
@@ -28,31 +29,278 @@ public class D__PopUpDetailMakanan extends javax.swing.JDialog {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        jPanel1 = new javax.swing.JPanel();
+        labelSubtitle = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        labelSubtitle1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        labelSubtitle2 = new javax.swing.JLabel();
+        labelSubtitle3 = new javax.swing.JLabel();
+        labelSubtitle4 = new javax.swing.JLabel();
+        labelSubtitle5 = new javax.swing.JLabel();
+        labelSubtitle6 = new javax.swing.JLabel();
+        labelSubtitle7 = new javax.swing.JLabel();
+        labelSubtitle8 = new javax.swing.JLabel();
+        labelSubtitle9 = new javax.swing.JLabel();
+        labelSubtitle10 = new javax.swing.JLabel();
+        labelSubtitle11 = new javax.swing.JLabel();
+        labelSubtitle12 = new javax.swing.JLabel();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        labelWelcome2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
+        jPanel1.setBackground(new java.awt.Color(253, 249, 241));
+
+        labelSubtitle.setForeground(new java.awt.Color(102, 102, 102));
+        labelSubtitle.setText("sesuai ngga nih sama kemauan kamu?");
+        labelSubtitle.setAlignmentY(0.0F);
+
+        jPanel2.setBackground(new java.awt.Color(220, 228, 191));
+
+        labelSubtitle1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle1.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle1.setText("Nama Restoran");
+        labelSubtitle1.setAlignmentY(0.0F);
+
+        jLabel2.setBackground(new java.awt.Color(23, 99, 61));
+        jLabel2.setForeground(new java.awt.Color(23, 99, 61));
+        jLabel2.setText("Foto makanan");
+        jLabel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        labelSubtitle2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle2.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle2.setText("Kategori");
+        labelSubtitle2.setAlignmentY(0.0F);
+
+        labelSubtitle3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle3.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle3.setText("Jumlah");
+        labelSubtitle3.setAlignmentY(0.0F);
+
+        labelSubtitle4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle4.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle4.setText("Alamat");
+        labelSubtitle4.setAlignmentY(0.0F);
+
+        labelSubtitle5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle5.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle5.setText("Nomer telepon");
+        labelSubtitle5.setAlignmentY(0.0F);
+
+        labelSubtitle6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle6.setForeground(new java.awt.Color(242, 140, 40));
+        labelSubtitle6.setText("DETAIL");
+        labelSubtitle6.setAlignmentY(0.0F);
+
+        labelSubtitle7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle7.setForeground(new java.awt.Color(242, 140, 40));
+        labelSubtitle7.setText("INFORMASI");
+        labelSubtitle7.setAlignmentY(0.0F);
+
+        labelSubtitle8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle8.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle8.setText("Padang murah");
+        labelSubtitle8.setAlignmentY(0.0F);
+
+        labelSubtitle9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle9.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle9.setText("Makanan Berat");
+        labelSubtitle9.setAlignmentY(0.0F);
+
+        labelSubtitle10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle10.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle10.setText("jl. Mertojoyo");
+        labelSubtitle10.setAlignmentY(0.0F);
+
+        labelSubtitle11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle11.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle11.setText("10 porsi");
+        labelSubtitle11.setAlignmentY(0.0F);
+
+        labelSubtitle12.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        labelSubtitle12.setForeground(new java.awt.Color(23, 99, 61));
+        labelSubtitle12.setText("08xxxx");
+        labelSubtitle12.setAlignmentY(0.0F);
+
+        jButton4.setBackground(new java.awt.Color(23, 99, 61));
+        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
+        jButton4.setText("Pick up");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+
+        jButton5.setBackground(new java.awt.Color(204, 0, 0));
+        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(255, 255, 255));
+        jButton5.setText("Skip");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(labelSubtitle6, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(labelSubtitle1, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(labelSubtitle2, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(labelSubtitle3, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(labelSubtitle4, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(labelSubtitle5, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(41, 41, 41)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(labelSubtitle8, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(labelSubtitle9, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(labelSubtitle10, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(labelSubtitle11, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(labelSubtitle12, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(labelSubtitle7, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(51, 51, 51)
+                        .addComponent(jButton5)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton4)))
+                .addContainerGap(20, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(labelSubtitle6)
+                    .addComponent(labelSubtitle7))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(labelSubtitle1)
+                            .addComponent(labelSubtitle8))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(labelSubtitle2)
+                            .addComponent(labelSubtitle9))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(labelSubtitle3)
+                            .addComponent(labelSubtitle11))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(labelSubtitle4)
+                            .addComponent(labelSubtitle10))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(labelSubtitle5)
+                            .addComponent(labelSubtitle12)))
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton4)
+                    .addComponent(jButton5))
+                .addGap(20, 20, 20))
+        );
+
+        labelWelcome2.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        labelWelcome2.setForeground(new java.awt.Color(23, 99, 61));
+        labelWelcome2.setText("sebelum keep, ^^ lihat detail dulu!");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(labelWelcome2)
+                    .addComponent(labelSubtitle, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(15, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(labelWelcome2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(labelSubtitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+
             .addGap(0, 400, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 300, Short.MAX_VALUE)
+
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jButton4ActionPerformed
+        // Mengambil halaman utama yang membuka popup
+        java.awt.Frame induk = (java.awt.Frame) getOwner();
+
+        // Berpindah ke halaman Pesanan Penerima
+        if (induk instanceof D_Penerima) {
+            ((D_Penerima) induk).tampilkanPesanan();
+        }
+
+        // Menutup popup
+        dispose();
+    }// GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jButton5ActionPerformed
+        // Menutup popup dan kembali ke Dashboard
+        dispose();
+    }// GEN-LAST:event_jButton5ActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+        // <editor-fold defaultstate="collapsed" desc=" Look and feel setting code
+        // (optional) ">
+        /*
+         * If Nimbus (introduced in Java SE 6) is not available, stay with the default
+         * look and feel.
+         * For details see
+         * http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -64,7 +312,7 @@ public class D__PopUpDetailMakanan extends javax.swing.JDialog {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
+        // </editor-fold>
 
         /* Create and display the dialog */
         java.awt.EventQueue.invokeLater(new Runnable() {
@@ -83,5 +331,25 @@ public class D__PopUpDetailMakanan extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JLabel labelSubtitle;
+    private javax.swing.JLabel labelSubtitle1;
+    private javax.swing.JLabel labelSubtitle10;
+    private javax.swing.JLabel labelSubtitle11;
+    private javax.swing.JLabel labelSubtitle12;
+    private javax.swing.JLabel labelSubtitle2;
+    private javax.swing.JLabel labelSubtitle3;
+    private javax.swing.JLabel labelSubtitle4;
+    private javax.swing.JLabel labelSubtitle5;
+    private javax.swing.JLabel labelSubtitle6;
+    private javax.swing.JLabel labelSubtitle7;
+    private javax.swing.JLabel labelSubtitle8;
+    private javax.swing.JLabel labelSubtitle9;
+    private javax.swing.JLabel labelWelcome2;
     // End of variables declaration//GEN-END:variables
 }
