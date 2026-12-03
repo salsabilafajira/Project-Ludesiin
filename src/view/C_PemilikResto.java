@@ -31,7 +31,7 @@ public class C_PemilikResto extends javax.swing.JFrame {
     public C_PemilikResto() {
         initComponents();
         setLocationRelativeTo(null);
-        NamaResto.setText(namaResto);
+//        NamaResto.setText(namaResto);
         setupCardLayout();
         setupMenu();
     }
@@ -41,7 +41,7 @@ public class C_PemilikResto extends javax.swing.JFrame {
         panelKonten.setLayout(cardLayout);
 
         panelKonten.add(new C__DashboardPemilik(this), "dashboard");
-        panelKonten.add(new C__EditProfilPemilik(),    "profil");
+//        panelKonten.add(new C__EditProfilPemilik(),    "profil");
         panelKonten.add(new C__InputBarangPemilik(),   "input");
         panelKonten.add(new C__NotifikasiPemilik(),    "notif");
         panelKonten.add(new C__RiwayatPemilik(),       "riwayat");

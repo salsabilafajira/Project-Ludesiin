@@ -134,7 +134,7 @@ public class B_RegisterFrame extends javax.swing.JFrame {
         panelBiodataResto = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        NamaResto = new javax.swing.JTextField();
+        namaResto = new javax.swing.JTextField();
         Alamat = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
         NoHp = new javax.swing.JTextField();
@@ -219,7 +219,7 @@ public class B_RegisterFrame extends javax.swing.JFrame {
         jLabel8.setForeground(new java.awt.Color(53, 96, 63));
         jLabel8.setText("Alamat");
 
-        NamaResto.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
+        namaResto.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
 
         Alamat.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
 
@@ -234,7 +234,7 @@ public class B_RegisterFrame extends javax.swing.JFrame {
         jLabel10.setText("Kategori");
 
         Kategori.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
-        Kategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Makanan Berat", "Snack", "Roti", "Other" }));
+        Kategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Restoran", "Cafe", "Rumah Produksi", "Other" }));
         Kategori.setPreferredSize(new java.awt.Dimension(64, 22));
 
         javax.swing.GroupLayout panelBiodataRestoLayout = new javax.swing.GroupLayout(panelBiodataResto);
@@ -244,7 +244,7 @@ public class B_RegisterFrame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBiodataRestoLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(panelBiodataRestoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(NamaResto, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(namaResto, javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Alamat, javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(NoHp, javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelBiodataRestoLayout.createSequentialGroup()
@@ -263,7 +263,7 @@ public class B_RegisterFrame extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(NamaResto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(namaResto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -445,7 +445,6 @@ public class B_RegisterFrame extends javax.swing.JFrame {
     private javax.swing.JTextField Alamat;
     private javax.swing.JComboBox<String> Kategori;
     private javax.swing.JTextField NamaLengkap;
-    private javax.swing.JTextField NamaResto;
     private javax.swing.JTextField NoHp;
     private javax.swing.JPasswordField Password;
     private javax.swing.ButtonGroup buttonGroup1;
@@ -463,6 +462,7 @@ public class B_RegisterFrame extends javax.swing.JFrame {
     private javax.swing.JLabel labelSubtitle;
     private javax.swing.JLabel labelWelcome1;
     private javax.swing.JLabel lblLogo;
+    private javax.swing.JTextField namaResto;
     private javax.swing.JPanel panelBiodataResto;
     private javax.swing.JPanel pnlBrand;
     private javax.swing.JPanel pnlForm;

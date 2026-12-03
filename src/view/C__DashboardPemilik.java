@@ -13,10 +13,14 @@ public class C__DashboardPemilik extends javax.swing.JPanel {
     /**
      * Creates new form PanelDashboard
      */
-    public C__DashboardPemilik() {
+    
+    private C_PemilikResto parent;          // field penyimpan frame induk
+
+    public C__DashboardPemilik(C_PemilikResto parent) {
+        this.parent = parent;
         initComponents();
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -30,71 +34,49 @@ public class C__DashboardPemilik extends javax.swing.JPanel {
         labelSubtitle = new javax.swing.JLabel();
         labelSubtitle1 = new javax.swing.JLabel();
         lblLogo = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        btnDonasi = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(234, 243, 220));
         setMaximumSize(new java.awt.Dimension(2147483647, 2147483647));
         setPreferredSize(new java.awt.Dimension(530, 380));
+        setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         labelWelcome1.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         labelWelcome1.setForeground(new java.awt.Color(36, 107, 69));
         labelWelcome1.setText("Welcome, Pemilik Resto!");
+        add(labelWelcome1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 21, -1, -1));
 
         labelSubtitle.setForeground(new java.awt.Color(36, 107, 69));
         labelSubtitle.setText("Mau berbagi apa nih hari iniw??");
         labelSubtitle.setAlignmentY(0.0F);
+        add(labelSubtitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 77, -1, 22));
 
         labelSubtitle1.setForeground(new java.awt.Color(36, 107, 69));
-        labelSubtitle1.setText("LETS GOO donasin sekarang ;p");
+        labelSubtitle1.setText("LETS GOO donasin ;p");
+        add(labelSubtitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 105, -1, -1));
 
         lblLogo.setPreferredSize(new java.awt.Dimension(280, 260));
+        add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(247, 77, 132, 156));
 
-        jButton1.setBackground(new java.awt.Color(242, 140, 40));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Mulai Donasi");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(labelWelcome1)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(labelSubtitle)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(labelSubtitle1)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
-                        .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(21, 21, 21))))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(labelWelcome1)
-                .addGap(32, 32, 32)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(labelSubtitle, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(labelSubtitle1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton1))
-                    .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(67, Short.MAX_VALUE))
-        );
+        btnDonasi.setBackground(new java.awt.Color(242, 140, 40));
+        btnDonasi.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnDonasi.setForeground(new java.awt.Color(255, 255, 255));
+        btnDonasi.setText("Mulai Donasi");
+        btnDonasi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDonasiActionPerformed(evt);
+            }
+        });
+        add(btnDonasi, new org.netbeans.lib.awtextra.AbsoluteConstraints(51, 210, 127, -1));
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnDonasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDonasiActionPerformed
+        parent.pindahKe(2);
+    }//GEN-LAST:event_btnDonasiActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnDonasi;
     private javax.swing.JLabel labelSubtitle;
     private javax.swing.JLabel labelSubtitle1;
     private javax.swing.JLabel labelWelcome1;

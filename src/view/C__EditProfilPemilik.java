@@ -16,95 +16,22 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
     /**
      * Creates new form PanelEditProfil
      */
-    public C__EditProfilPemilik() {
+    
+    // Menyimpan referensi ke frame utama
+    private C_PemilikResto parent;
+
+    // Constructor yang menerima frame utama
+    public C__EditProfilPemilik(C_PemilikResto parent) {
+
+        // Menyimpan frame utama agar bisa digunakan oleh panel
+        this.parent = parent;
+
+        // Membuat seluruh komponen Swing
         initComponents();
-        
-        // Memanggil pengaturan tombol setelah komponen dibuat
-        aturTombol();
     }
     
     
-// ==========================================
-// PENGATURAN TOMBOL EDIT PROFIL
-// ==========================================
-    private void aturTombol() {
-
-        // Aksi ketika tombol Simpan Perubahan ditekan
-        btnSimpan.addActionListener(e -> {
-
-            // Mengambil isi dari setiap kolom input
-            String namaResto = txtNamaResto.getText().trim();
-            String namaPemilik = txtNamaPemilik.getText().trim();
-            String email = txtEmail.getText().trim();
-            String telepon = txtTelepon.getText().trim();
-            String alamat = txtAlamat.getText().trim();
-
-            // Memeriksa apakah ada kolom yang masih kosong
-            if (namaResto.isEmpty()
-                    || namaPemilik.isEmpty()
-                    || email.isEmpty()
-                    || telepon.isEmpty()
-                    || alamat.isEmpty()) {
-
-                // Menampilkan peringatan jika ada kolom kosong
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Semua kolom profil harus diisi!",
-                        "Peringatan",
-                        JOptionPane.WARNING_MESSAGE
-                );
-
-                return; // Menghentikan proses jika belum lengkap
-            }
-
-            // Memeriksa format email secara sederhana
-            if (!email.contains("@") || !email.contains(".")) {
-
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Masukkan alamat email yang valid!",
-                        "Peringatan",
-                        JOptionPane.WARNING_MESSAGE
-                );
-
-                return;
-            }
-
-            // Memberikan informasi bahwa validasi berhasil
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Data profil berhasil melewati pemeriksaan.\n"
-                    + "Penyimpanan ke database akan dihubungkan "
-                    + "setelah integrasi backend.",
-                    "Validasi Berhasil",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-        });
-
-        // Aksi ketika tombol Batal ditekan
-        btnBatal.addActionListener(e -> {
-
-            // Meminta konfirmasi sebelum mengosongkan kolom
-            int pilihan = JOptionPane.showConfirmDialog(
-                    this,
-                    "Batalkan perubahan dan kosongkan semua kolom?",
-                    "Konfirmasi",
-                    JOptionPane.YES_NO_OPTION
-            );
-
-            // Jika pengguna memilih YES
-            if (pilihan == JOptionPane.YES_OPTION) {
-
-                // Mengosongkan seluruh kolom input
-                txtNamaResto.setText("");
-                txtNamaPemilik.setText("");
-                txtEmail.setText("");
-                txtTelepon.setText("");
-                txtAlamat.setText("");
-
-            }
-        });
-    }
+    
 
 
     /**
@@ -315,11 +242,71 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
     }//GEN-LAST:event_txtAlamatActionPerformed
 
     private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
-        // TODO add your handling code here:
+        // Mengambil isi dari semua kolom input
+        String namaResto = txtNamaResto.getText().trim();
+        String namaPemilik = txtNamaPemilik.getText().trim();
+        String email = txtEmail.getText().trim();
+        String telepon = txtTelepon.getText().trim();
+        String alamat = txtAlamat.getText().trim();
+
+        // Memeriksa apakah masih ada kolom yang kosong
+        if (namaResto.isEmpty() || namaPemilik.isEmpty()
+                || email.isEmpty() || telepon.isEmpty()
+                || alamat.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Semua kolom profil harus diisi!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        // Memeriksa format email secara sederhana
+        if (!email.contains("@") || !email.contains(".")) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Masukkan email yang valid!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        // Memberikan pemberitahuan bahwa validasi berhasil
+        JOptionPane.showMessageDialog(
+                this,
+                "Validasi profil berhasil!\n"
+                + "Penyimpanan database akan dihubungkan "
+                + "setelah integrasi backend.",
+                "Berhasil",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }//GEN-LAST:event_btnSimpanActionPerformed
 
     private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
-        // TODO add your handling code here:
+        // Meminta konfirmasi kepada pengguna
+        int pilihan = JOptionPane.showConfirmDialog(
+                this,
+                "Apakah kamu yakin ingin mengosongkan formulir?",
+                "Konfirmasi",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        // Jika pengguna memilih YES
+        if (pilihan == JOptionPane.YES_OPTION) {
+
+            // Mengosongkan seluruh kolom input
+            txtNamaResto.setText("");
+            txtNamaPemilik.setText("");
+            txtEmail.setText("");
+            txtTelepon.setText("");
+            txtAlamat.setText("");
+        }
     }//GEN-LAST:event_btnBatalActionPerformed
 
 

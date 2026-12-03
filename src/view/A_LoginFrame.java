@@ -188,7 +188,7 @@ public A_LoginFrame() {
         jButton2.setBackground(new java.awt.Color(253, 249, 241));
         jButton2.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
         jButton2.setForeground(new java.awt.Color(53, 96, 63));
-        jButton2.setText("Daftar Sekarang");
+        jButton2.setText("Daftar Sekarang >");
         jButton2.setBorderPainted(false);
         jButton2.setContentAreaFilled(false);
         jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
