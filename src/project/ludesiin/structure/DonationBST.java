@@ -1,4 +1,3 @@
-
 package project.ludesiin.structures;
 
 import project.ludesiin.model.Donation;
@@ -80,9 +79,7 @@ public class DonationBST {
         // Jika tanggal baru lebih awal, masuk ke subtree kiri.
         if (perbandingan < 0) {
             current.left = tambahRekursif(current.left, donation);
-        }
-
-        // Jika tanggal baru sama atau lebih akhir, masuk ke subtree kanan.
+        } // Jika tanggal baru sama atau lebih akhir, masuk ke subtree kanan.
         else {
             current.right = tambahRekursif(current.right, donation);
         }
@@ -237,5 +234,21 @@ public class DonationBST {
 
         // Node paling kiri merupakan tanggal paling awal.
         return current;
+    }
+
+    // Mengembalikan donasi terurut dari expired paling dekat (inorder).
+    public java.util.List<Donation> keListUrut() {
+        java.util.List<Donation> hasil = new java.util.ArrayList<>();
+        isiInorder(root, hasil);
+        return hasil;
+    }
+
+    private void isiInorder(Node current, java.util.List<Donation> hasil) {
+        if (current == null) {
+            return;
+        }
+        isiInorder(current.left, hasil);
+        hasil.add(current.data);
+        isiInorder(current.right, hasil);
     }
 }

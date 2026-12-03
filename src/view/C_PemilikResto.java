@@ -19,6 +19,7 @@ import javax.swing.border.EmptyBorder;
 
 public class C_PemilikResto extends javax.swing.JFrame {
 
+    private C_DashboardPemilik panelDashboard;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(C_PemilikResto.class.getName());
     private CardLayout cardLayout;
     private int indexTerakhir = 0;
@@ -46,9 +47,6 @@ public class C_PemilikResto extends javax.swing.JFrame {
         // Menyimpan data pengguna ke atribut class.
         this.pengguna = pengguna;
 
-        // Menempatkan jendela di tengah layar.
-        setLocationRelativeTo(null);
-
         // Memeriksa apakah data pengguna tersedia.
         if (pengguna != null) {
             // Menampilkan nama pengguna pada bagian header.
@@ -58,26 +56,56 @@ public class C_PemilikResto extends javax.swing.JFrame {
         // Mengatur sistem perpindahan halaman.
         setupCardLayout();
 
-        // Mengatur menu navigasi dashboard.
+// Mengatur menu navigasi dashboard.
         setupMenu();
+
+// Membatasi tinggi area konten supaya window berhenti kira-kira
+// sejajar dengan menu Logout dan tidak turun sampai menutupi taskbar.
+        panelKonten.setPreferredSize(new java.awt.Dimension(843, 520));
+
+// Menyesuaikan ukuran window setelah semua komponen terpasang.
+        pack();
+
+// Jaga-jaga: jangan sampai lebih tinggi dari area layar yang bisa dipakai.
+        java.awt.Rectangle layar = java.awt.GraphicsEnvironment
+                .getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        if (getHeight() > layar.height) {
+            setSize(getWidth(), layar.height);
+        }
+
+// Menempatkan jendela di tengah layar.
+        setLocationRelativeTo(null);
     }
 
     private void setupCardLayout() {
         cardLayout = new CardLayout();
         panelKonten.setLayout(cardLayout);
 
-        // Menambahkan halaman Dashboard Pemilik
-        panelKonten.add(new C__DashboardPemilik(this), "dashboard");
-
+        panelDashboard = new C_DashboardPemilik(this, pengguna);
+        panelKonten.add(panelDashboard, "dashboard");
 // Menambahkan halaman Edit Profil Pemilik
-        panelKonten.add(new C__EditProfilPemilik(this), "profil");
+        panelKonten.add(new C__EditProfilPemilik(this, pengguna), "profil");
 
 // Menambahkan halaman Input Barang
         // Mengirim data pengguna yang sedang login ke halaman Input Barang.
         panelKonten.add(new C__InputBarangPemilik(pengguna), "input");
 
-// Menambahkan halaman Notifikasi
-        panelKonten.add(new C__NotifikasiPemilik(), "notif");
+// Menambahkan halaman Notifikasi.
+// Jika pengguna tersedia, ambil ID owner yang sedang login.
+// ID tersebut dikirim ke halaman notifikasi agar data
+// permintaan yang ditampilkan hanya milik owner tersebut.
+        if (pengguna != null) {
+            panelKonten.add(
+                    new C__NotifikasiPemilik(pengguna.getId()),
+                    "notif"
+            );
+        } else {
+            // Kondisi ini hanya untuk dashboard yang dibuka tanpa login.
+            panelKonten.add(
+                    new C__NotifikasiPemilik(),
+                    "notif"
+            );
+        }
 
 // Membuat halaman riwayat dengan membawa data pengguna yang login.
         panelRiwayat = new C__RiwayatPemilik(pengguna);
@@ -240,10 +268,10 @@ public class C_PemilikResto extends javax.swing.JFrame {
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(judul))
                 .addGap(18, 18, 18)
-                .addGroup(PanelMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(PanelMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(panelHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(panelKonten, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(10, Short.MAX_VALUE))
+                .addGap(10, 10, 10))
         );
         PanelMenuLayout.setVerticalGroup(
             PanelMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

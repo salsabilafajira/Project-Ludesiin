@@ -1,4 +1,3 @@
-
 package project.ludesiin.structures;
 
 import project.ludesiin.model.History;
@@ -102,6 +101,16 @@ public class ActivityStack {
 
         // Mengembalikan data paling atas tanpa mengubah Stack.
         return top.data;
+    }
+
+    public java.util.List<History> keList() {
+        java.util.List<History> hasil = new java.util.ArrayList<>();
+        Node current = top;
+        while (current != null) {
+            hasil.add(current.data);
+            current = current.next;
+        }
+        return hasil;
     }
 
     // Menampilkan seluruh aktivitas dari yang terbaru ke terlama.

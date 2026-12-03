@@ -1,127 +1,229 @@
-
 package project.ludesiin.service;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import project.ludesiin.database.DatabaseConnection;
 import project.ludesiin.model.Donation;
-
-import project.ludesiin.structures.DonationLinkedList;
-import project.ludesiin.structures.DonationHashTable;
+import project.ludesiin.model.History;
+import project.ludesiin.structures.ActivityStack;
 import project.ludesiin.structures.DonationBST;
+import project.ludesiin.structures.DonationHashTable;
+import project.ludesiin.structures.DonationLinkedList;
 
-// Class ini bertugas menghubungkan database MySQL dengan struktur data donasi.
-// Data dari MySQL akan dimasukkan ke Linked List, Hash Table, dan BST.
+// Menghubungkan MySQL dengan Linked List, Hash Table, BST, dan Stack.
+// Dibuat satu objek bersama (singleton) agar semua halaman memakai data yang sama.
 public class DonationStructureService {
 
-    // Object Linked List untuk menyimpan daftar seluruh donasi.
+    private static DonationStructureService instance;
+
+    public static DonationStructureService getInstance() {
+        if (instance == null) {
+            instance = new DonationStructureService();
+        }
+        return instance;
+    }
+
     private DonationLinkedList linkedList;
-
-    // Object Hash Table untuk pencarian berdasarkan kode donasi.
     private DonationHashTable hashTable;
-
-    // Object BST untuk mengurutkan donasi berdasarkan tanggal kedaluwarsa.
     private DonationBST bst;
+    private ActivityStack activityStack;
+    private final DonationService donationService = new DonationService();
 
-    // Constructor untuk membuat ketiga struktur data.
     public DonationStructureService() {
         linkedList = new DonationLinkedList();
         hashTable = new DonationHashTable();
         bst = new DonationBST();
+        activityStack = new ActivityStack();
     }
 
-    // Method untuk mengambil data donasi dari database.
+    // ==================== MEMUAT DONASI DARI DATABASE ====================
+    // Donasi berstatus CANCELLED tidak dimuat (sudah "dihapus" oleh pemilik).
     public boolean muatDataDonasi() {
 
-        // Query SQL untuk mengambil seluruh kolom yang dibutuhkan.
-        String sql = "SELECT id, owner_id, donation_code, food_name, "
-                + "quantity,expired_date, status FROM donations";
+        String sql = "SELECT id, owner_id, donation_code, food_name, quantity, "
+                + "expiry_date, status, created_at, category FROM donations "
+                + "WHERE status IS NULL OR status <> 'CANCELLED'";
 
-        // Membuka koneksi database menggunakan class DatabaseConnection.
         try (Connection connection = DatabaseConnection.getConnection()) {
 
-            // Jika koneksi gagal, proses tidak dapat dilanjutkan.
             if (connection == null) {
                 System.out.println("Gagal memuat data: koneksi database tidak tersedia!");
                 return false;
             }
 
-            // Membuat ulang struktur agar pemanggilan ulang tidak menggandakan data lama.
+            // Struktur dibuat ulang supaya tidak menggandakan data lama.
             linkedList = new DonationLinkedList();
             hashTable = new DonationHashTable();
             bst = new DonationBST();
 
-            // Menyiapkan perintah SQL.
             try (PreparedStatement statement = connection.prepareStatement(sql);
                  ResultSet result = statement.executeQuery()) {
 
-                // Menghitung jumlah data yang berhasil dimuat.
                 int jumlahData = 0;
 
-                // Membaca hasil query satu per satu.
                 while (result.next()) {
-
-                    // Mengambil tanggal kedaluwarsa dari database.
-                    // SQL Date diubah menjadi LocalDate milik Java.
-                    java.sql.Date tanggalSQL = result.getDate("expiry_date");
-
-                    // Membuat object Donation dari satu baris database.
                     Donation donation = new Donation(
                             result.getInt("id"),
                             result.getInt("owner_id"),
                             result.getString("donation_code"),
                             result.getString("food_name"),
                             result.getInt("quantity"),
-                            tanggalSQL.toLocalDate(),
+                            result.getDate("expiry_date").toLocalDate(),
                             result.getString("status")
                     );
 
-                    // Memasukkan object Donation ke Linked List.
+                    String kategori = result.getString("category");
+                    donation.setCategory(kategori == null ? "-" : kategori);
+
+                    String dibuat = result.getString("created_at");
+                    if (dibuat != null && dibuat.length() >= 16) {
+                        dibuat = dibuat.substring(0, 16); // yyyy-MM-dd HH:mm
+                    }
+                    donation.setCreatedAt(dibuat == null ? "" : dibuat);
+
                     linkedList.tambah(donation);
-
-                    // Memasukkan object Donation ke Hash Table.
                     hashTable.tambah(donation);
-
-                    // Memasukkan object Donation ke BST.
                     bst.tambah(donation);
-
-                    // Menambah penghitung data.
                     jumlahData++;
                 }
 
-                System.out.println("==================================");
-                System.out.println("INTEGRASI DATABASE BERHASIL!");
-                System.out.println("Jumlah donasi dimuat: " + jumlahData);
-                System.out.println("==================================");
-
+                System.out.println("INTEGRASI DATABASE BERHASIL! Jumlah donasi dimuat: " + jumlahData);
                 return true;
             }
 
         } catch (SQLException e) {
-
-            // Menampilkan pesan apabila terjadi kesalahan SQL.
             System.out.println("Gagal memuat data donasi!");
             System.out.println(e.getMessage());
-
             return false;
         }
     }
 
-    // Getter untuk mendapatkan object Linked List.
-    public DonationLinkedList getLinkedList() {
-        return linkedList;
+    // ==================== UPDATE DONASI ====================
+    // 1) UPDATE database, 2) sinkronkan Linked List, Hash Table, dan BST.
+    // BST: hapus node lama dulu (urutan ditentukan tanggal expired), lalu tambah lagi.
+    public boolean ubahDonasi(int id, String nama, int jumlah,
+            LocalDate expired, String kategori, int userId) {
+
+        Donation lama = cariById(id);
+        if (lama == null) {
+            return false;
+        }
+
+        Donation baru = new Donation(lama.getId(), lama.getOwnerId(),
+                lama.getDonationCode(), nama, jumlah, expired, lama.getStatus());
+        baru.setCategory(kategori);
+        baru.setCreatedAt(lama.getCreatedAt());
+
+        if (!donationService.ubahDonasi(baru)) {
+            return false;
+        }
+
+        bst.hapusById(id);
+        linkedList.ubah(lama.getDonationCode(), baru);
+        hashTable.ubah(lama.getDonationCode(), baru);
+        bst.tambah(baru);
+
+        catatAktivitas(userId, "Mengubah donasi " + nama
+                + " dengan kode " + lama.getDonationCode());
+        return true;
     }
 
-    // Getter untuk mendapatkan object Hash Table.
-    public DonationHashTable getHashTable() {
-        return hashTable;
+    // ==================== DELETE (SOFT DELETE) ====================
+    // Status diubah ke CANCELLED di database, lalu dihapus dari ketiga struktur.
+    public boolean batalkanDonasi(int id, int userId) {
+
+        Donation d = cariById(id);
+        if (d == null) {
+            return false;
+        }
+
+        if (!donationService.ubahStatus(id, "CANCELLED")) {
+            return false;
+        }
+
+        linkedList.hapus(d.getDonationCode());
+        hashTable.hapus(d.getDonationCode());
+        bst.hapusById(id);
+
+        catatAktivitas(userId, "Membatalkan donasi " + d.getFoodName()
+                + " dengan kode " + d.getDonationCode());
+        return true;
     }
 
-    // Getter untuk mendapatkan object BST.
-    public DonationBST getBST() {
-        return bst;
+    // Mencari donasi berdasarkan ID dengan menelusuri Linked List.
+    public Donation cariById(int id) {
+        for (Donation d : linkedList.keList()) {
+            if (d.getId() == id) {
+                return d;
+            }
+        }
+        return null;
     }
+
+    // ==================== ACTIVITY STACK + TABEL HISTORY ====================
+    // Menyimpan aktivitas ke tabel history dan push ke ActivityStack.
+    public boolean catatAktivitas(int userId, String aktivitas) {
+
+        String sql = "INSERT INTO history (user_id, activity, activity_date) "
+                + "VALUES (?, ?, NOW())";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setInt(1, userId);
+            ps.setString(2, aktivitas);
+
+            if (ps.executeUpdate() > 0) {
+                String waktu = LocalDateTime.now()
+                        .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+                activityStack.push(new History(0, userId, aktivitas, waktu));
+                return true;
+            }
+            return false;
+
+        } catch (SQLException e) {
+            System.out.println("Gagal menyimpan riwayat: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // Mengisi Stack dari tabel history (dipanggil saat login).
+    // Diurutkan lama ke baru supaya aktivitas terbaru berada di puncak Stack.
+    public void muatAktivitas(int userId) {
+
+        activityStack = new ActivityStack();
+
+        String sql = "SELECT id, user_id, activity, activity_date FROM history "
+                + "WHERE user_id = ? ORDER BY activity_date ASC, id ASC";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setInt(1, userId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    activityStack.push(new History(
+                            rs.getInt("id"),
+                            rs.getInt("user_id"),
+                            rs.getString("activity"),
+                            rs.getString("activity_date")
+                    ));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Gagal memuat aktivitas: " + e.getMessage());
+        }
+    }
+
+    public DonationLinkedList getLinkedList() { return linkedList; }
+    public DonationHashTable getHashTable() { return hashTable; }
+    public DonationBST getBST() { return bst; }
+    public ActivityStack getActivityStack() { return activityStack; }
 }

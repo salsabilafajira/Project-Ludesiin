@@ -16,116 +16,184 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+
 public class C__RiwayatPemilik extends javax.swing.JPanel {
 
     /**
      * Creates new form C__RiwayatPemilik
      */
-   // Menyimpan data pengguna yang sedang login.
-private User pengguna;
+    // Menyimpan data pengguna yang sedang login.
+    private User pengguna;
 
 // Constructor tanpa data pengguna.
-public C__RiwayatPemilik() {
-    this(null);
-}
+    public C__RiwayatPemilik() {
+        this(null);
+    }
 
 // Constructor dengan data pengguna.
-public C__RiwayatPemilik(User pengguna) {
-    initComponents();
+    public C__RiwayatPemilik(User pengguna) {
+        initComponents();
+        aturLayout();
+        // Menyimpan identitas pemilik resto.
+        this.pengguna = pengguna;
 
-    // Menyimpan identitas pemilik resto.
-    this.pengguna = pengguna;
+        // Mengambil data riwayat donasi.
+        muatRiwayat();
+    }
 
-    // Mengambil data riwayat donasi.
-    muatRiwayat();
+// Menyusun ulang layout agar judul dan tabel memenuhi area konten
+  // Menyusun ulang layout agar judul dan tabel memenuhi area konten
+// Menyusun ulang layout agar judul dan tabel memenuhi area konten
+private void aturLayout() {
+    setBackground(new java.awt.Color(220, 228, 191));
+    setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+    removeAll();
+    setLayout(new java.awt.BorderLayout());
+    add(jPanel1, java.awt.BorderLayout.CENTER);
+
+    jPanel1.removeAll();
+    jPanel1.setPreferredSize(null);
+    jPanel1.setLayout(new java.awt.BorderLayout(0, 12));
+    jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+    jPanel1.add(labelWelcome1, java.awt.BorderLayout.NORTH);
+
+    // Ganti jTable2 dengan tabel yang bisa menggambar teks "belum ada riwayat"
+    jTable2 = new javax.swing.JTable() {
+        @Override
+        protected void paintComponent(java.awt.Graphics g) {
+            super.paintComponent(g);
+
+            // Gambar tulisan hanya jika tabel tidak punya baris data
+            if (getRowCount() == 0) {
+                java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+                g2.setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING,
+                        java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                g2.setColor(new java.awt.Color(36, 107, 69));
+                g2.setFont(new java.awt.Font("SansSerif", java.awt.Font.ITALIC, 14));
+
+                String teks = "Belum ada riwayat";
+                java.awt.FontMetrics fm = g2.getFontMetrics();
+                int x = (getWidth() - fm.stringWidth(teks)) / 2;
+
+                // Posisi vertikal: di tengah area yang terlihat
+                int y = (getParent() != null ? getParent().getHeight() : getHeight()) / 2;
+                g2.drawString(teks, x, y);
+                g2.dispose();
+            }
+        }
+    };
+    jTable2.setBackground(new java.awt.Color(253, 249, 241));
+    jTable2.setForeground(new java.awt.Color(36, 107, 69));
+    jTable2.setSelectionBackground(new java.awt.Color(234, 243, 220));
+    jTable2.setSelectionForeground(new java.awt.Color(23, 92, 59));
+    jTable2.setFillsViewportHeight(true); // supaya area kosong ikut digambar
+    jTable2.setModel(buatModelKosong());
+    jScrollPane2.setViewportView(jTable2);
+
+    jPanel1.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+
+    jScrollPane2.getViewport().setBackground(new java.awt.Color(253, 249, 241));
+    jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(
+            new java.awt.Color(200, 210, 180)));
+
+    jTable2.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
+    jTable2.setRowHeight(28);
+
+    revalidate();
+    repaint();
+}
+
+// Model tabel tanpa baris, dengan enam kolom yang sama seperti data riwayat.
+private DefaultTableModel buatModelKosong() {
+    return new DefaultTableModel(
+            new Object[]{"No", "Tanggal", "Nama Makanan", "Kategori", "Qty", "Status"}, 0
+    );
 }
 
 // Method untuk mengambil data donasi dari database.
+    
 public void muatRiwayat() {
 
-    // Memastikan data pengguna tersedia.
-    if (pengguna == null) {
-        return;
-    }
-
-    // Membuat model tabel dengan enam kolom sesuai desain GUI.
-    DefaultTableModel model = new DefaultTableModel(
-            new Object[]{
-                "No",
-                "Tanggal",
-                "Nama Makanan",
-                "Kategori",
-                "Qty",
-                "Status"
-            }, 0
-    );
-
-    // Query untuk mengambil donasi milik pengguna yang sedang login.
-    String sql = "SELECT created_at, food_name, quantity, status "
-            + "FROM donations "
-            + "WHERE owner_id = ? "
-            + "ORDER BY created_at DESC";
-
-    try (
-            // Membuka koneksi database.
-            Connection conn = DatabaseConnection.getConnection();
-
-            // Menyiapkan query SQL.
-            PreparedStatement ps = conn.prepareStatement(sql)
-    ) {
-
-        // Mengisi parameter owner_id berdasarkan pengguna yang login.
-        ps.setInt(1, pengguna.getId());
-
-        // Menjalankan query.
-        try (ResultSet rs = ps.executeQuery()) {
-
-            // Nomor urut pada tabel.
-            int nomor = 1;
-
-            // Membaca setiap data donasi.
-            while (rs.next()) {
-
-                // Mengambil tanggal donasi.
-                String tanggal = rs.getString("created_at");
-
-                // Mengambil nama makanan.
-                String namaMakanan = rs.getString("food_name");
-
-                // Mengambil jumlah makanan.
-                int jumlah = rs.getInt("quantity");
-
-                // Mengambil status donasi.
-                String status = rs.getString("status");
-
-                // Menambahkan data ke tabel.
-                model.addRow(new Object[]{
-                    nomor,
-                    tanggal,
-                    namaMakanan,
-                    "-", // Kategori belum tersedia di tabel donations.
-                    jumlah,
-                    status
-                });
-
-                nomor++;
-            }
+        // Memastikan data pengguna tersedia.
+        if (pengguna == null) {
+            return;
         }
 
-        // Memasang model tabel yang sudah berisi data.
-        jTable2.setModel(model);
+        // Membuat model tabel dengan enam kolom sesuai desain GUI.
+        DefaultTableModel model = new DefaultTableModel(
+                new Object[]{
+                    "No",
+                    "Tanggal",
+                    "Nama Makanan",
+                    "Kategori",
+                    "Qty",
+                    "Status"
+                }, 0
+        );
 
-    } catch (SQLException e) {
+        // Query untuk mengambil donasi milik pengguna yang sedang login.
+        String sql = "SELECT created_at, food_name, quantity, status "
+                + "FROM donations "
+                + "WHERE owner_id = ? "
+                + "ORDER BY created_at DESC";
 
-        // Menampilkan pesan jika pengambilan data gagal.
-        JOptionPane.showMessageDialog(this,
-                "Gagal mengambil riwayat donasi: " + e.getMessage(),
-                "Kesalahan Database",
-                JOptionPane.ERROR_MESSAGE);
+        try (
+                // Membuka koneksi database.
+                Connection conn = DatabaseConnection.getConnection(); // Menyiapkan query SQL.
+                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        e.printStackTrace();
+            // Mengisi parameter owner_id berdasarkan pengguna yang login.
+            ps.setInt(1, pengguna.getId());
+
+            // Menjalankan query.
+            try (ResultSet rs = ps.executeQuery()) {
+
+                // Nomor urut pada tabel.
+                int nomor = 1;
+
+                // Membaca setiap data donasi.
+                while (rs.next()) {
+
+                    // Mengambil tanggal donasi.
+                    String tanggal = rs.getString("created_at");
+
+                    // Mengambil nama makanan.
+                    String namaMakanan = rs.getString("food_name");
+
+                    // Mengambil jumlah makanan.
+                    int jumlah = rs.getInt("quantity");
+
+                    // Mengambil status donasi.
+                    String status = rs.getString("status");
+
+                    // Menambahkan data ke tabel.
+                    model.addRow(new Object[]{
+                        nomor,
+                        tanggal,
+                        namaMakanan,
+                        "-", // Kategori belum tersedia di tabel donations.
+                        jumlah,
+                        status
+                    });
+
+                    nomor++;
+                }
+            }
+
+            // Memasang model tabel yang sudah berisi data.
+            jTable2.setModel(model);
+
+        } catch (SQLException e) {
+
+            // Menampilkan pesan jika pengambilan data gagal.
+            JOptionPane.showMessageDialog(this,
+                    "Gagal mengambil riwayat donasi: " + e.getMessage(),
+                    "Kesalahan Database",
+                    JOptionPane.ERROR_MESSAGE);
+
+            e.printStackTrace();
+        }
     }
-}
 
     /**
      * This method is called from within the constructor to initialize the form.

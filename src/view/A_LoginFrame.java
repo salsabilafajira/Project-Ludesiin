@@ -86,6 +86,8 @@ public class A_LoginFrame extends javax.swing.JFrame {
             // Menampilkan pesan jika gambar tidak ditemukan
             System.out.println("Gambar ilustrasi tidak ditemukan!");
         }
+        // Memposisikan window di tengah layar
+        setLocationRelativeTo(null);
     }
 
     /**

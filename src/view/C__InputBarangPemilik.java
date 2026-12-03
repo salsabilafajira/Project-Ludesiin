@@ -43,6 +43,31 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
 
         // Menyimpan data pemilik resto.
         this.pengguna = pengguna;
+
+        // Warna latar sama seperti halaman lain
+        setBackground(new java.awt.Color(220, 228, 191));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+
+        // Kartu hijau muda memenuhi seluruh area
+        removeAll();
+        setLayout(new java.awt.BorderLayout());
+        add(jPanel1, java.awt.BorderLayout.CENTER);
+
+        revalidate();
+        repaint();
+    }
+
+    // Mengosongkan seluruh isian form Input Barang.
+    private void bersihkanForm() {
+        bersihkanForm();// nama makanan
+        jTextField1.setText("");   // jumlah
+        jTextField2.setText("");   // expired
+
+        jCheckBox1.setSelected(false);
+        jCheckBox2.setSelected(false);
+        jCheckBox3.setSelected(false);
+
+        jTextField3.requestFocusInWindow();
     }
 
     // Method untuk menyimpan aktivitas pengguna ke tabel history.
@@ -64,6 +89,7 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
             System.out.println("Gagal menyimpan riwayat: " + e.getMessage());
             return false;
         }
+
     }
 
     /**
@@ -93,6 +119,7 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
         btnChooseFile = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jTextField3 = new javax.swing.JTextField();
+        btnClear = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(234, 243, 220));
         jPanel1.setPreferredSize(new java.awt.Dimension(530, 380));
@@ -111,7 +138,6 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
         labelSubtitle4.setText("Jumlah makanan");
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Makanan berat", "Makanan ringan", "Minuman" }));
-
         jComboBox1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jComboBox1ActionPerformed(evt);
@@ -136,7 +162,7 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
         btnSimpan.setBackground(new java.awt.Color(242, 140, 40));
         btnSimpan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
-        btnSimpan.setText("up");
+        btnSimpan.setText("Upload");
         btnSimpan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSimpanActionPerformed(evt);
@@ -176,31 +202,32 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jCheckBox3)
-                    .addComponent(jCheckBox2)
                     .addComponent(jLabel2)
-                    .addComponent(jCheckBox1))
-                .addContainerGap())
+                    .addComponent(jCheckBox1)
+                    .addComponent(jCheckBox2)
+                    .addComponent(jCheckBox3))
+                .addContainerGap(93, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jCheckBox1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jCheckBox2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jCheckBox3)
-                .addContainerGap(7, Short.MAX_VALUE))
+                .addContainerGap(13, Short.MAX_VALUE))
         );
 
-        btnChooseFile.setBackground(new java.awt.Color(204, 204, 204));
-        btnChooseFile.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        btnChooseFile.setBackground(new java.awt.Color(0, 153, 0));
+        btnChooseFile.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        btnChooseFile.setForeground(new java.awt.Color(255, 255, 255));
         btnChooseFile.setText("Choose File");
         btnChooseFile.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -217,12 +244,24 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
             }
         });
 
+        btnClear.setBackground(new java.awt.Color(204, 204, 204));
+        btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnClear.setForeground(new java.awt.Color(36, 107, 69));
+        btnClear.setText("Clear");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnClear)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSimpan)
                 .addGap(38, 38, 38))
             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -231,7 +270,7 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
                     .addComponent(labelWelcome1)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(1, 1, 1)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -246,11 +285,11 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
                                     .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jTextField3)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(btnChooseFile, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(0, 0, Short.MAX_VALUE))
-                                    .addComponent(jTextField3))))))
-                .addContainerGap(18, Short.MAX_VALUE))
+                                        .addComponent(btnChooseFile, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 0, Short.MAX_VALUE)))))))
+                .addGap(19, 19, 19))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -280,25 +319,26 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btnSimpan)
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSimpan)
+                    .addComponent(btnClear))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 503, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(43, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(43, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 442, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 8, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -380,7 +420,7 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
                     namaMakanan,
                     jumlah,
                     tanggalExpired,
-                    "TERSEDIA"
+                    "AVAILABLE"
             );
 
             // 9. Menyimpan data donasi ke database.
@@ -397,7 +437,7 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
 
             // 10. Memuat ulang data ke Linked List, Hash Table, dan BST.
             DonationStructureService strukturService
-                    = new DonationStructureService();
+                    = DonationStructureService.getInstance();
 
             boolean strukturBerhasil = strukturService.muatDataDonasi();
 
@@ -453,14 +493,6 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnSimpanActionPerformed
 
-    private void jCheckBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox2ActionPerformed
-
-    private void jCheckBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox3ActionPerformed
-
     private void btnChooseFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChooseFileActionPerformed
         // Membuat jendela untuk memilih file dari komputer
         JFileChooser chooser = new JFileChooser();
@@ -498,9 +530,35 @@ public class C__InputBarangPemilik extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField3ActionPerformed
 
+    private void jCheckBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCheckBox3ActionPerformed
+
+    private void jCheckBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCheckBox2ActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        boolean adaIsi = !jTextField3.getText().trim().isEmpty()
+                || !jTextField1.getText().trim().isEmpty()
+                || !jTextField2.getText().trim().isEmpty();
+
+        if (adaIsi) {
+            int pilih = JOptionPane.showConfirmDialog(this,
+                    "Kosongkan semua isian?", "Clear",
+                    JOptionPane.YES_NO_OPTION);
+            if (pilih != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        bersihkanForm();
+
+    }//GEN-LAST:event_btnClearActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnChooseFile;
+    private javax.swing.JButton btnClear;
     private javax.swing.JButton btnSimpan;
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JCheckBox jCheckBox2;

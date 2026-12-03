@@ -1,4 +1,3 @@
-
 package project.ludesiin.structures;
 
 // Mengimpor model Donation.
@@ -9,7 +8,6 @@ import project.ludesiin.model.Donation;
 // ==========================================================
 // CLASS DONATIONLINKEDLIST
 // ==========================================================
-
 // Class ini merupakan implementasi struktur data
 // Singly Linked List untuk menyimpan objek donasi.
 //
@@ -18,13 +16,11 @@ import project.ludesiin.model.Donation;
 //
 // Kita tidak menggunakan LinkedList bawaan Java.
 // Seluruh mekanismenya dibuat sendiri.
-
 public class DonationLinkedList {
 
     // ======================================================
     // 1. INNER CLASS NODE
     // ======================================================
-
     // Node adalah bagian dasar dari Linked List.
     //
     // Setiap Node memiliki dua bagian:
@@ -34,7 +30,6 @@ public class DonationLinkedList {
     // static berarti class Node dapat digunakan oleh
     // DonationLinkedList tanpa harus membuat objek
     // DonationLinkedList terlebih dahulu.
-
     private static class Node {
 
         // Menyimpan objek Donation.
@@ -60,11 +55,9 @@ public class DonationLinkedList {
         }
     }
 
-
     // ======================================================
     // 2. ATRIBUT LINKED LIST
     // ======================================================
-
     // head merupakan referensi menuju node pertama.
     //
     // Jika head bernilai null, berarti Linked List kosong.
@@ -80,11 +73,9 @@ public class DonationLinkedList {
     // int merupakan tipe data primitif.
     private int size;
 
-
     // ======================================================
     // 3. CONSTRUCTOR
     // ======================================================
-
     // Constructor dijalankan ketika objek Linked List dibuat.
     public DonationLinkedList() {
 
@@ -98,11 +89,9 @@ public class DonationLinkedList {
         size = 0;
     }
 
-
     // ======================================================
     // 4. METHOD CEK KOSONG
     // ======================================================
-
     // Method boolean mengembalikan true atau false.
     //
     // Jika head null, berarti belum ada data.
@@ -111,11 +100,9 @@ public class DonationLinkedList {
         return head == null;
     }
 
-
     // ======================================================
     // 5. METHOD MENGHITUNG JUMLAH NODE
     // ======================================================
-
     // Method ini mengembalikan jumlah data
     // yang sedang tersimpan di Linked List.
     public int getSize() {
@@ -123,11 +110,9 @@ public class DonationLinkedList {
         return size;
     }
 
-
     // ======================================================
     // 6. METHOD MENAMBAHKAN DONASI
     // ======================================================
-
     // Method ini menambahkan objek Donation
     // ke bagian paling belakang Linked List.
     //
@@ -161,11 +146,9 @@ public class DonationLinkedList {
         System.out.println("Donasi berhasil dimasukkan ke Linked List!");
     }
 
-
     // ======================================================
     // 7. METHOD MENAMPILKAN SELURUH DONASI
     // ======================================================
-
     // Menelusuri Linked List dari head sampai node terakhir.
     public void tampilkanSemua() {
 
@@ -198,11 +181,9 @@ public class DonationLinkedList {
         System.out.println("Jumlah donasi: " + size);
     }
 
-
     // ======================================================
     // 8. METHOD MENCARI DONASI BERDASARKAN KODE
     // ======================================================
-
     // Method ini mencari donasi menggunakan donationCode.
     //
     // Return Donation berarti mengembalikan objek Donation
@@ -234,11 +215,9 @@ public class DonationLinkedList {
         return null;
     }
 
-
     // ======================================================
     // 9. METHOD MENGHAPUS DONASI BERDASARKAN KODE
     // ======================================================
-
     // Method ini menghapus node berdasarkan kode donasi.
     //
     // boolean true berarti berhasil dihapus.
@@ -315,11 +294,9 @@ public class DonationLinkedList {
         return true;
     }
 
-
     // ======================================================
     // 10. METHOD MENGUBAH DONASI BERDASARKAN KODE
     // ======================================================
-
     // Method ini mengganti objek Donation yang tersimpan
     // pada node dengan objek Donation yang baru.
     //
@@ -346,5 +323,16 @@ public class DonationLinkedList {
 
         // Jika tidak ditemukan.
         return false;
+    }
+
+    // Mengembalikan seluruh donasi sebagai List agar bisa ditampilkan di JTable.
+    public java.util.List<Donation> keList() {
+        java.util.List<Donation> hasil = new java.util.ArrayList<>();
+        Node current = head;
+        while (current != null) {
+            hasil.add(current.data);
+            current = current.next;
+        }
+        return hasil;
     }
 }

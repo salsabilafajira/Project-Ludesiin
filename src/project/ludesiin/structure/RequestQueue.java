@@ -1,4 +1,3 @@
-
 package project.ludesiin.structures;
 
 // Mengimpor model Request yang akan disimpan.
@@ -7,7 +6,6 @@ import project.ludesiin.model.Request;
 // ==========================================================
 // CLASS REQUESTQUEUE
 // ==========================================================
-
 // Class ini merupakan implementasi struktur data Queue.
 //
 // Prinsip yang digunakan adalah FIFO:
@@ -17,19 +15,16 @@ import project.ludesiin.model.Request;
 // yang dikeluarkan.
 //
 // Implementasi dibuat menggunakan Node secara manual.
-
 public class RequestQueue {
 
     // ======================================================
     // 1. INNER CLASS NODE
     // ======================================================
-
     // Node adalah tempat untuk menyimpan satu objek Request.
     //
     // Setiap node mempunyai:
     // 1. data = objek Request.
     // 2. next = referensi node berikutnya.
-
     private static class Node {
 
         // Menyimpan objek Request.
@@ -48,11 +43,9 @@ public class RequestQueue {
         }
     }
 
-
     // ======================================================
     // 2. ATRIBUT QUEUE
     // ======================================================
-
     // front menunjuk node paling depan.
     //
     // Node pada front akan dikeluarkan terlebih dahulu.
@@ -66,11 +59,9 @@ public class RequestQueue {
     // Menyimpan jumlah permintaan dalam antrean.
     private int size;
 
-
     // ======================================================
     // 3. CONSTRUCTOR
     // ======================================================
-
     public RequestQueue() {
 
         // Awalnya antrean kosong.
@@ -83,32 +74,26 @@ public class RequestQueue {
         size = 0;
     }
 
-
     // ======================================================
     // 4. METHOD CEK KOSONG
     // ======================================================
-
     // Menghasilkan true jika antrean kosong.
     public boolean isEmpty() {
 
         return front == null;
     }
 
-
     // ======================================================
     // 5. METHOD MENGHITUNG JUMLAH DATA
     // ======================================================
-
     public int getSize() {
 
         return size;
     }
 
-
     // ======================================================
     // 6. METHOD ENQUEUE
     // ======================================================
-
     // Enqueue digunakan untuk memasukkan data
     // ke bagian belakang antrean.
     //
@@ -147,11 +132,9 @@ public class RequestQueue {
         System.out.println("Permintaan berhasil masuk antrean!");
     }
 
-
     // ======================================================
     // 7. METHOD DEQUEUE
     // ======================================================
-
     // Dequeue digunakan untuk mengambil dan menghapus
     // data yang berada paling depan.
     //
@@ -190,11 +173,9 @@ public class RequestQueue {
         return requestKeluar;
     }
 
-
     // ======================================================
     // 8. METHOD PEEK
     // ======================================================
-
     // Peek digunakan untuk melihat data paling depan
     // tanpa menghapusnya dari antrean.
     public Request peek() {
@@ -208,11 +189,20 @@ public class RequestQueue {
         return front.data;
     }
 
+    //Mengembalikan isi antrean dari depan ke belakang untuk ditampilkan di GUI
+    public java.util.List<Request> keList() {
+        java.util.List<Request> hasil = new java.util.ArrayList<>();
+        Node current = front;
+        while (current != null) {
+            hasil.add(current.data);
+            current = current.next;
+        }
+        return hasil;
+    }
 
     // ======================================================
     // 9. METHOD MENAMPILKAN ANTREAN
     // ======================================================
-
     public void tampilkanAntrean() {
 
         // Memeriksa apakah Queue kosong.

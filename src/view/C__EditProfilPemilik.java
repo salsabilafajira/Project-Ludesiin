@@ -10,29 +10,56 @@ package view;
  */
 // Import untuk menampilkan pesan dan konfirmasi
 import javax.swing.JOptionPane;
+import project.ludesiin.model.User;
+import project.ludesiin.service.DonationStructureService;
+import project.ludesiin.service.ProfileService;
 
 public class C__EditProfilPemilik extends javax.swing.JPanel {
 
     /**
      * Creates new form PanelEditProfil
      */
-    
     // Menyimpan referensi ke frame utama
     private C_PemilikResto parent;
+    private final User pengguna;
+    private final ProfileService profileService = new ProfileService();
 
     // Constructor yang menerima frame utama
-    public C__EditProfilPemilik(C_PemilikResto parent) {
-
-        // Menyimpan frame utama agar bisa digunakan oleh panel
-        this.parent = parent;
-
-        // Membuat seluruh komponen Swing
+    public C__EditProfilPemilik(C_PemilikResto parent, User pengguna) {
         initComponents();
-    }
-    
-    
-    
+        this.parent = parent;
+        this.pengguna = pengguna;
 
+        // Warna latar sama seperti halaman lain
+        setBackground(new java.awt.Color(220, 228, 191));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+
+        // Kartu hijau muda memenuhi seluruh area
+        removeAll();
+        setLayout(new java.awt.BorderLayout());
+        add(jPanel1, java.awt.BorderLayout.CENTER);
+
+        labelSubtitle4.setText("Alamat Resto");
+        labelSubtitle5.setText("Nomor Telepon");
+        labelSubtitle.setText("Informasi pemilik dan identitas usaha");
+
+        muatData();
+
+        revalidate();
+        repaint();
+    }
+
+    public void muatData() {
+        if (pengguna == null) {
+            return;
+        }
+        String[] detail = profileService.ambilDetailResto(pengguna.getId());
+
+        txtNamaPemilik.setText(pengguna.getName());
+        txtTelepon.setText(pengguna.getPhone() == null ? "" : pengguna.getPhone());
+        txtNamaResto.setText(detail[0]);
+        txtAlamat.setText(detail[1]);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -49,11 +76,9 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
         labelSubtitle1 = new javax.swing.JLabel();
         txtNamaResto = new javax.swing.JTextField();
         labelSubtitle2 = new javax.swing.JLabel();
-        labelSubtitle3 = new javax.swing.JLabel();
         labelSubtitle4 = new javax.swing.JLabel();
         labelSubtitle5 = new javax.swing.JLabel();
         txtNamaPemilik = new javax.swing.JTextField();
-        txtEmail = new javax.swing.JTextField();
         txtTelepon = new javax.swing.JTextField();
         txtAlamat = new javax.swing.JTextField();
         btnBatal = new javax.swing.JButton();
@@ -82,9 +107,6 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
         labelSubtitle2.setForeground(new java.awt.Color(36, 107, 69));
         labelSubtitle2.setText("Nama Pemilik");
 
-        labelSubtitle3.setForeground(new java.awt.Color(36, 107, 69));
-        labelSubtitle3.setText("Email");
-
         labelSubtitle4.setForeground(new java.awt.Color(36, 107, 69));
         labelSubtitle4.setText("Nomor Telepon");
 
@@ -94,12 +116,6 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
         txtNamaPemilik.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtNamaPemilikActionPerformed(evt);
-            }
-        });
-
-        txtEmail.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtEmailActionPerformed(evt);
             }
         });
 
@@ -115,8 +131,9 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
             }
         });
 
-        btnBatal.setBackground(new java.awt.Color(204, 204, 204));
+        btnBatal.setBackground(new java.awt.Color(204, 0, 0));
         btnBatal.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        btnBatal.setForeground(new java.awt.Color(255, 255, 255));
         btnBatal.setText("Batal");
         btnBatal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -140,34 +157,29 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnSimpan)
+                        .addGap(25, 25, 25))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(labelSubtitle1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(labelSubtitle2)
-                        .addGap(123, 123, 123))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(labelSubtitle2)
+                            .addComponent(labelSubtitle)
+                            .addComponent(labelWelcome1)
+                            .addComponent(labelSubtitle4)
+                            .addComponent(labelSubtitle1)
+                            .addComponent(labelSubtitle5)
+                            .addComponent(txtTelepon, javax.swing.GroupLayout.DEFAULT_SIZE, 488, Short.MAX_VALUE))
+                        .addGap(16, 16, 16))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnSimpan))
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(labelSubtitle5)
-                                .addComponent(labelSubtitle)
-                                .addComponent(labelWelcome1)
-                                .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(txtNamaResto, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(labelSubtitle3)
-                                        .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGap(27, 27, 27)
-                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(labelSubtitle4)
-                                        .addComponent(txtNamaPemilik, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(txtTelepon, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addComponent(txtAlamat)))
-                        .addGap(32, 32, 32))))
+                            .addComponent(txtAlamat, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtNamaPemilik, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtNamaResto, javax.swing.GroupLayout.Alignment.LEADING))
+                        .addGap(16, 16, 16))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -176,31 +188,27 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
                 .addComponent(labelWelcome1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(labelSubtitle, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(labelSubtitle1)
-                    .addComponent(labelSubtitle2))
+                .addGap(18, 18, 18)
+                .addComponent(labelSubtitle2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNamaResto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtNamaPemilik, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(labelSubtitle3)
-                    .addComponent(labelSubtitle4))
+                .addComponent(txtNamaPemilik, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(labelSubtitle1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtTelepon, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(labelSubtitle5)
+                .addComponent(txtNamaResto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(labelSubtitle4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtAlamat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(12, 12, 12)
+                .addComponent(labelSubtitle5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtTelepon, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnBatal)
-                    .addComponent(btnSimpan))
-                .addContainerGap())
+                    .addComponent(btnSimpan)
+                    .addComponent(btnBatal))
+                .addGap(27, 27, 27))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -209,15 +217,12 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(11, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 519, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 382, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -228,10 +233,6 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
     private void txtNamaPemilikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaPemilikActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNamaPemilikActionPerformed
-
-    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtEmailActionPerformed
 
     private void txtTeleponActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTeleponActionPerformed
         // TODO add your handling code here:
@@ -245,38 +246,57 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
         // Mengambil isi dari semua kolom input
         String namaResto = txtNamaResto.getText().trim();
         String namaPemilik = txtNamaPemilik.getText().trim();
-        String email = txtEmail.getText().trim();
         String telepon = txtTelepon.getText().trim();
         String alamat = txtAlamat.getText().trim();
 
-        // Memeriksa apakah masih ada kolom yang kosong
         if (namaResto.isEmpty() || namaPemilik.isEmpty()
-                || email.isEmpty() || telepon.isEmpty()
-                || alamat.isEmpty()) {
-
-            JOptionPane.showMessageDialog(
-                    this,
+                || telepon.isEmpty() || alamat.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
                     "Semua kolom profil harus diisi!",
-                    "Peringatan",
-                    JOptionPane.WARNING_MESSAGE
-            );
-
+                    "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
+        }
+
+        if (!telepon.matches("\\d{8,15}")) {
+            JOptionPane.showMessageDialog(this,
+                    "Nomor telepon harus 8-15 digit angka!",
+                    "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (pengguna == null) {
+            return;
+        }
+
+        int hasil = profileService.ubahProfil(
+                pengguna, namaPemilik, telepon, namaResto, alamat);
+
+        if (hasil == ProfileService.BERHASIL) {
+            DonationStructureService.getInstance()
+                    .catatAktivitas(pengguna.getId(), "Mengubah data profil");
+            JOptionPane.showMessageDialog(this, "Profil berhasil diperbarui!",
+                    "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+        } else if (hasil == ProfileService.NAMA_SUDAH_DIPAKAI) {
+            JOptionPane.showMessageDialog(this,
+                    "Nama pemilik sudah dipakai akun lain!",
+                    "Peringatan", JOptionPane.WARNING_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "Profil gagal diperbarui.",
+                    "Gagal", JOptionPane.ERROR_MESSAGE);
         }
 
         // Memeriksa format email secara sederhana
-        if (!email.contains("@") || !email.contains(".")) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Masukkan email yang valid!",
-                    "Peringatan",
-                    JOptionPane.WARNING_MESSAGE
-            );
-
-            return;
-        }
-
+//        if (!email.contains("@") || !email.contains(".")) {
+//
+//            JOptionPane.showMessageDialog(
+//                    this,
+//                    "Masukkan email yang valid!",
+//                    "Peringatan",
+//                    JOptionPane.WARNING_MESSAGE
+//            );
+//
+//            return;
+//        }
         // Memberikan pemberitahuan bahwa validasi berhasil
         JOptionPane.showMessageDialog(
                 this,
@@ -290,22 +310,12 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
 
     private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
         // Meminta konfirmasi kepada pengguna
-        int pilihan = JOptionPane.showConfirmDialog(
-                this,
-                "Apakah kamu yakin ingin mengosongkan formulir?",
-                "Konfirmasi",
-                JOptionPane.YES_NO_OPTION
-        );
+        int pilihan = JOptionPane.showConfirmDialog(this,
+                "Batalkan perubahan dan kembalikan data semula?",
+                "Konfirmasi", JOptionPane.YES_NO_OPTION);
 
-        // Jika pengguna memilih YES
         if (pilihan == JOptionPane.YES_OPTION) {
-
-            // Mengosongkan seluruh kolom input
-            txtNamaResto.setText("");
-            txtNamaPemilik.setText("");
-            txtEmail.setText("");
-            txtTelepon.setText("");
-            txtAlamat.setText("");
+            muatData();
         }
     }//GEN-LAST:event_btnBatalActionPerformed
 
@@ -317,12 +327,10 @@ public class C__EditProfilPemilik extends javax.swing.JPanel {
     private javax.swing.JLabel labelSubtitle;
     private javax.swing.JLabel labelSubtitle1;
     private javax.swing.JLabel labelSubtitle2;
-    private javax.swing.JLabel labelSubtitle3;
     private javax.swing.JLabel labelSubtitle4;
     private javax.swing.JLabel labelSubtitle5;
     private javax.swing.JLabel labelWelcome1;
     private javax.swing.JTextField txtAlamat;
-    private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtNamaPemilik;
     private javax.swing.JTextField txtNamaResto;
     private javax.swing.JTextField txtTelepon;

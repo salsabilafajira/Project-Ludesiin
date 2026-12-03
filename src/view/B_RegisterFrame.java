@@ -94,9 +94,13 @@ public class B_RegisterFrame extends javax.swing.JFrame {
         // ======================================================
         // Menjadikan Pemilik Resto sebagai pilihan awal.
         rbPemilik.setSelected(true);
-
-        // Menampilkan biodata resto karena role awal adalah OWNER.
         panelBiodataResto.setVisible(true);
+
+// Pemilik Resto dipilih -> tampilkan biodata resto
+        rbPemilik.addActionListener(e -> aturTampilanRole(true));
+
+// Penerima dipilih -> sembunyikan biodata resto
+        rbPenerima.addActionListener(e -> aturTampilanRole(false));
 
         // Ketika Pemilik Resto dipilih, panel biodata akan muncul.
         rbPemilik.addActionListener(e -> {
@@ -124,6 +128,19 @@ public class B_RegisterFrame extends javax.swing.JFrame {
         // Menjalankan method prosesRegistrasi()
         // ketika tombol DAFTAR ditekan.
         jButton1.addActionListener(e -> prosesRegistrasi());
+        
+        setLocationRelativeTo(null);
+    }
+
+    // Menampilkan/menyembunyikan biodata resto, lalu menyesuaikan ukuran window
+    private void aturTampilanRole(boolean tampilkanBiodata) {
+        panelBiodataResto.setVisible(tampilkanBiodata);
+
+        // Menyesuaikan ukuran window dengan isi form
+        pack();
+
+        // Menjaga window tetap di tengah layar
+        setLocationRelativeTo(null);
     }
 
     /**

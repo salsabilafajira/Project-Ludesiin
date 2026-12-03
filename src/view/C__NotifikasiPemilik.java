@@ -3,18 +3,185 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
+// Menghubungkan halaman notifikasi dengan RequestDAO.
+
+import project.ludesiin.dao.RequestDAO;
+
+// Menggunakan model Request untuk menampung data permintaan.
+import project.ludesiin.model.Request;
+
+// Menggunakan List untuk menyimpan kumpulan permintaan.
+import java.util.List;
+
+// Menggunakan JOptionPane untuk menampilkan pesan kepada pengguna.
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author Lenovo Thinkpad
  */
 public class C__NotifikasiPemilik extends javax.swing.JPanel {
+    // ======================================================
+    // ATRIBUT UNTUK MENGELOLA DATA REQUEST
+    // ======================================================
+
+    // Objek DAO bertugas mengambil dan mengubah data request
+    // yang tersimpan di database MySQL.
+    private RequestDAO requestDAO = new RequestDAO();
+
+    // Menyimpan ID akun pemilik yang sedang login.
+    // Nilainya akan diberikan dari halaman sebelumnya.
+    private int ownerId;
+
+    // Menampung daftar permintaan makanan milik owner.
+    private List<Request> daftarRequest;
+
+    // Menyimpan request yang sedang ditampilkan pada kartu.
+    private Request requestTerpilih;
 
     /**
      * Creates new form PanelNotifikasi
      */
     public C__NotifikasiPemilik() {
         initComponents();
+        aturLayout();
+    }
+
+    // Constructor ini digunakan ketika halaman notifikasi
+// dibuka oleh owner yang sudah berhasil login.
+//
+// Parameter ownerId berisi ID pengguna yang sedang login.
+    public C__NotifikasiPemilik(int ownerId) {
+
+        // Menginisialisasi seluruh komponen GUI.
+        initComponents();
+        aturLayout();
+
+        // Menyimpan ID owner ke atribut class.
+        this.ownerId = ownerId;
+
+        // Mengambil data permintaan dari database.
+        muatDataRequest(ownerId);
+    }
+
+    // ==========================================================
+// METHOD MEMUAT DATA REQUEST
+// ==========================================================
+// Method ini mengambil data permintaan dari database
+// berdasarkan ID owner yang sedang login.
+//
+// Parameter:
+// ownerId = ID akun pemilik donasi.
+//
+// Method ini tidak mengembalikan nilai (void).
+    public void muatDataRequest(int ownerId) {
+
+        // Memanggil DAO untuk mengambil seluruh permintaan
+        // yang berkaitan dengan donasi milik owner tersebut.
+        daftarRequest = requestDAO.getRequestsByOwner(ownerId);
+
+        // Memeriksa apakah database mengembalikan data.
+        if (daftarRequest == null || daftarRequest.isEmpty()) {
+
+            // Mengosongkan kartu apabila belum ada permintaan.
+            requestTerpilih = null;
+
+            jLabel1.setText("Belum ada penerima");
+            labelSubtitle1.setText("Belum ada permintaan masuk");
+            jLabel2.setText("-");
+            jLabel10.setText("-");
+            jLabel11.setText("-");
+            jLabel12.setText("-");
+            jLabel13.setText("-");
+
+            // Menghentikan method karena tidak ada data
+            // yang dapat ditampilkan.
+            return;
+        }
+
+        // Mengambil permintaan pertama dari daftar.
+        // Index 0 berarti data pertama dalam List.
+        requestTerpilih = daftarRequest.get(0);
+
+        // Menampilkan nama recipient.
+        jLabel1.setText(requestTerpilih.getRecipientName());
+
+        // Menampilkan waktu permintaan dibuat.
+        labelSubtitle1.setText(
+                "Penerima | " + requestTerpilih.getCreatedAt()
+        );
+
+        // Menampilkan status permintaan.
+        jLabel2.setText(requestTerpilih.getStatus());
+
+        // Menampilkan nama makanan yang diminta.
+        jLabel10.setText(requestTerpilih.getFoodName());
+
+        // Menampilkan jumlah makanan yang diminta.
+        jLabel11.setText(
+                requestTerpilih.getQuantity() + " porsi"
+        );
+
+        // Database saat ini belum memiliki kolom jam pengambilan
+        // dan catatan, sehingga belum bisa menampilkan data tersebut.
+        jLabel12.setText("Belum tersedia");
+        jLabel13.setText("Belum tersedia");
+    }
+
+    // Menyusun ulang layout agar semua bagian memenuhi area konten
+    private void aturLayout() {
+        // Panel luar: latar sama seperti halaman lain, kartu penuh
+        setBackground(new java.awt.Color(220, 228, 191));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        removeAll();
+        setLayout(new java.awt.BorderLayout());
+        add(jPanel1, java.awt.BorderLayout.CENTER);
+
+        // jPanel1: judul di atas, panel hijau tua di tengah
+        jPanel1.removeAll();
+        jPanel1.setPreferredSize(null);
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 10));
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+
+        javax.swing.JPanel header = new javax.swing.JPanel(new java.awt.GridLayout(0, 1, 0, 4));
+        header.setOpaque(false);
+        header.add(labelWelcome1);
+        header.add(labelSubtitle);
+        jPanel1.add(header, java.awt.BorderLayout.NORTH);
+        jPanel1.add(jPanel3, java.awt.BorderLayout.CENTER);
+
+        // jPanel3: tombol filter di atas, daftar permintaan memenuhi sisanya
+        jPanel3.removeAll();
+        jPanel3.setLayout(new java.awt.BorderLayout(0, 10));
+        jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
+
+        javax.swing.JPanel filter = new javax.swing.JPanel(
+                new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
+        filter.setOpaque(false);
+        filter.add(jButton1);
+        filter.add(jButton2);
+        filter.add(jButton3);
+        jPanel3.add(filter, java.awt.BorderLayout.NORTH);
+
+        // Scroll hanya vertikal, tanpa scrollbar horizontal
+        jScrollPane1.setPreferredSize(null);
+        jScrollPane1.setBorder(null);
+        jScrollPane1.setHorizontalScrollBarPolicy(
+                javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane1.getVerticalScrollBar().setUnitIncrement(16);
+        jPanel3.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        // jPanel4 (isi scroll): kartu request melebar penuh, menempel di atas
+        jPanel4.removeAll();
+        jPanel4.setLayout(new java.awt.BorderLayout());
+        jPanel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        jPanel4.add(jPanel2, java.awt.BorderLayout.NORTH);
+
+        // Teks "Lihat bukti" tadinya putih di atas abu-abu muda, jadi tidak terbaca
+        btnChooseFile.setForeground(new java.awt.Color(36, 107, 69));
+
+        revalidate();
+        repaint();
     }
 
     /**

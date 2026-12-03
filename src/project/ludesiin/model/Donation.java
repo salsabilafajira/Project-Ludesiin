@@ -1,4 +1,3 @@
-
 package project.ludesiin.model;
 
 // Mengimpor LocalDate untuk mengelola tanggal kedaluwarsa.
@@ -7,7 +6,6 @@ import java.time.LocalDate;
 // ==========================================================
 // CLASS DONATION
 // ==========================================================
-
 // Class Donation merupakan blueprint atau cetakan objek donasi.
 //
 // Setiap objek Donation merepresentasikan satu donasi makanan
@@ -15,19 +13,16 @@ import java.time.LocalDate;
 //
 // Contoh:
 // Donation donasi1 = new Donation(...);
-
 public class Donation {
 
     // ======================================================
     // 1. ATRIBUT / FIELD
     // ======================================================
-
     // ENKAPSULASI:
     // Semua atribut menggunakan private agar tidak bisa
     // diakses dan diubah secara langsung dari luar class.
     //
     // Akses data dilakukan menggunakan getter dan setter.
-
     // int adalah tipe data primitif untuk bilangan bulat.
     // Menyimpan ID unik donasi dari database.
     private int id;
@@ -53,12 +48,31 @@ public class Donation {
     // Menyimpan status donasi.
     // Contoh: AVAILABLE, RESERVED, COMPLETED, EXPIRED.
     private String status;
+    
+    // Atribut baru
+    private String category = "-";
+    private String createdAt = "";
 
+// Getter dan setter
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
 
     // ======================================================
     // 2. CONSTRUCTOR
     // ======================================================
-
     // Constructor dijalankan ketika objek Donation dibuat.
     //
     // Parameter merupakan nilai yang dikirimkan ketika
@@ -66,8 +80,8 @@ public class Donation {
     //
     // Constructor ini menerima seluruh data donasi.
     public Donation(int id, int ownerId, String donationCode,
-                    String foodName, int quantity,
-                    LocalDate expiryDate, String status) {
+            String foodName, int quantity,
+            LocalDate expiryDate, String status) {
 
         // this digunakan untuk membedakan atribut objek
         // dengan parameter yang memiliki nama sama.
@@ -92,13 +106,10 @@ public class Donation {
         this.status = status;
     }
 
-
     // ======================================================
     // 3. GETTER
     // ======================================================
-
     // Getter digunakan untuk membaca nilai atribut private.
-
     public int getId() {
         return id;
     }
@@ -127,13 +138,10 @@ public class Donation {
         return status;
     }
 
-
     // ======================================================
     // 4. SETTER
     // ======================================================
-
     // Setter digunakan untuk mengubah nilai atribut private.
-
     public void setId(int id) {
         this.id = id;
     }
@@ -162,11 +170,9 @@ public class Donation {
         this.status = status;
     }
 
-
     // ======================================================
     // 5. METHOD TAMBAHAN
     // ======================================================
-
     // Method tampilkanInfo() digunakan untuk menampilkan
     // informasi donasi ke console.
     //
