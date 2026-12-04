@@ -36,6 +36,7 @@ public class A_LoginFrame extends javax.swing.JFrame {
         // Menentukan pilihan role awal sebagai OWNER
         jToggleButton1.setSelected(true);
         jToggleButton2.setSelected(false);
+        jToggleButton1.addActionListener(e -> pilihOwner());
 
         // Memuat gambar ilustrasi
         java.net.URL lokasiGambar = getClass().getResource(
@@ -505,17 +506,18 @@ public class A_LoginFrame extends javax.swing.JFrame {
 
         } else if (pengguna.getRole().equalsIgnoreCase("RECIPIENT")) {
 
-            // Dashboard penerima akan dihubungkan setelah class-nya siap
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Login penerima berhasil!\nDashboard penerima belum dihubungkan.",
-                    "Login Berhasil",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
+            // Membuat dashboard khusus penerima
+            D_Penerima dashboard = new D_Penerima(pengguna);
+
+            // Menampilkan dashboard penerima
+            dashboard.setVisible(true);
+
+            // Menutup halaman login
+            this.dispose();
         }
     }
+    // Method ini digunakan ketika pengguna memilih RECIPIENT
 
-// Method ini digunakan ketika pengguna memilih RECIPIENT
     private void pilihRecipient() {
 
         // Mengaktifkan tombol Penerima

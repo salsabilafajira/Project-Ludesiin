@@ -8,7 +8,6 @@ package view;
  *
  * @author Lenovo Thinkpad
  */
-
 import java.util.ArrayList;
 import java.util.List;
 import java.awt.BorderLayout;
@@ -19,6 +18,7 @@ import java.awt.Component;
 import javax.swing.JPanel;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
+import project.ludesiin.model.User;
 
 public class D__DashboardPenerima extends javax.swing.JPanel {
 
@@ -27,17 +27,24 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
      */
     public D__DashboardPenerima() {
         initComponents();
-        
+
         // Mengatur ulang susunan komponen Dashboard.
         setupResponsiveDashboard();
-        
+
         // Tombol ? pada kartu makanan pertama
         jButton1.addActionListener(e -> bukaPopupContoh());
 
         // Tombol ? pada kartu makanan kedua
         jButton3.addActionListener(e -> bukaPopupContoh());
     }
-    
+
+    public D__DashboardPenerima(User pengguna) {
+        this();
+        if (pengguna != null) {
+            labelWelcome2.setText("Haloo, " + pengguna.getName() + "!");
+        }
+    }
+
     // =====================================================
     // MEMBUKA POP UP DETAIL MAKANAN
     // =====================================================
@@ -62,7 +69,7 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
             popup.setVisible(true);
         }
     }
-    
+
     // =====================================================
     // MENGATUR TAMPILAN DASHBOARD AGAR RESPONSIF
     // =====================================================
@@ -70,12 +77,12 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
 
         Color krem = new Color(253, 249, 241);
         Color hijauMuda = new Color(220, 228, 191);
- 
+
         removeAll();
         setBackground(krem);
         setLayout(new BorderLayout(0, 15));
         setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
- 
+
         // =================================================
         // 1. JUDUL DAN SUBTITLE
         // =================================================
@@ -83,10 +90,10 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
                 "SansSerif", java.awt.Font.BOLD, 26));
         labelSubtitle.setFont(new java.awt.Font(
                 "Segoe UI", java.awt.Font.PLAIN, 16));
- 
+
         labelWelcome2.setAlignmentX(Component.LEFT_ALIGNMENT);
         labelSubtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
- 
+
         JPanel judulPanel = new JPanel();
         judulPanel.setLayout(new javax.swing.BoxLayout(
                 judulPanel, javax.swing.BoxLayout.Y_AXIS));
@@ -94,7 +101,7 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
         judulPanel.add(labelWelcome2);
         judulPanel.add(Box.createVerticalStrut(6));
         judulPanel.add(labelSubtitle);
- 
+
         // =================================================
         // 2. BANNER
         // =================================================
@@ -103,44 +110,44 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
         jPanel1.setBackground(hijauMuda);
         jPanel1.setBorder(BorderFactory.createEmptyBorder(12, 18, 12, 18));
         jPanel1.setPreferredSize(new Dimension(0, 48));
- 
+
         labelSubtitle1.setFont(new java.awt.Font(
                 "Segoe UI", java.awt.Font.BOLD, 15));
         jPanel1.add(labelSubtitle1, BorderLayout.WEST);
- 
+
         // Judul dan banner digabung di bagian atas halaman.
         JPanel bagianAtas = new JPanel(new BorderLayout(0, 15));
         bagianAtas.setOpaque(false);
         bagianAtas.add(judulPanel, BorderLayout.NORTH);
         bagianAtas.add(jPanel1, BorderLayout.CENTER);
- 
+
         // =================================================
         // 3. KARTU MAKANAN (isi kartu disusun ulang agar simetris)
         // =================================================
         susunKartu(jPanel3, jLabel2, labelWelcome1, labelSubtitle2,
                 labelSubtitle4, labelSubtitle6, jButton1);
- 
+
         susunKartu(jPanel4, jLabel3, labelWelcome3, labelSubtitle3,
                 labelSubtitle5, labelSubtitle7, jButton3);
- 
+
         // Dua kartu dibagi rata: tiap kartu berada di tengah setengah halaman.
         jPanel2.removeAll();
         jPanel2.setLayout(new java.awt.GridBagLayout());
         jPanel2.setBackground(krem);
- 
+
         java.awt.GridBagConstraints gbc = new java.awt.GridBagConstraints();
         gbc.gridy = 0;
         gbc.weightx = 1.0;
         gbc.weighty = 1.0;
         gbc.anchor = java.awt.GridBagConstraints.NORTH;
         gbc.insets = new java.awt.Insets(15, 10, 15, 10);
- 
+
         gbc.gridx = 0;
         jPanel2.add(jPanel3, gbc);
- 
+
         gbc.gridx = 1;
         jPanel2.add(jPanel4, gbc);
- 
+
         // =================================================
         // 4. SCROLL PANE
         // =================================================
@@ -151,17 +158,17 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
                 javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         jScrollPane1.setBorder(BorderFactory.createEmptyBorder());
         jScrollPane1.getViewport().setBackground(krem);
- 
+
         // =================================================
         // 5. MENYUSUN HALAMAN
         // =================================================
         add(bagianAtas, BorderLayout.NORTH);
         add(jScrollPane1, BorderLayout.CENTER);
- 
+
         revalidate();
         repaint();
     }
- 
+
     // =====================================================
     // MENYUSUN ISI SATU KARTU MAKANAN
     // =====================================================
@@ -174,33 +181,33 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
             javax.swing.JLabel kategori,
             javax.swing.JLabel jumlah,
             javax.swing.JButton tombol) {
- 
+
         kartu.removeAll();
         kartu.setLayout(new BorderLayout(0, 12));
         kartu.setBackground(Color.WHITE);
         kartu.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
         kartu.setPreferredSize(new Dimension(235, 295));
- 
+
         // Foto: ukuran tetap, ditaruh tepat di tengah kartu.
         foto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         foto.setPreferredSize(new Dimension(180, 130));
- 
+
         JPanel fotoWrap = new JPanel(new java.awt.FlowLayout(
                 java.awt.FlowLayout.CENTER, 0, 0));
         fotoWrap.setOpaque(false);
         fotoWrap.add(foto);
- 
+
         // Ukuran tulisan dibesarkan.
         nama.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 18));
         resto.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
         kategori.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
         jumlah.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
- 
+
         nama.setAlignmentX(Component.LEFT_ALIGNMENT);
         resto.setAlignmentX(Component.LEFT_ALIGNMENT);
         kategori.setAlignmentX(Component.LEFT_ALIGNMENT);
         jumlah.setAlignmentX(Component.LEFT_ALIGNMENT);
- 
+
         JPanel teks = new JPanel();
         teks.setLayout(new javax.swing.BoxLayout(
                 teks, javax.swing.BoxLayout.Y_AXIS));
@@ -212,25 +219,24 @@ public class D__DashboardPenerima extends javax.swing.JPanel {
         teks.add(kategori);
         teks.add(Box.createVerticalStrut(6));
         teks.add(jumlah);
- 
+
         // Tombol "?" di kanan bawah.
         tombol.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
         tombol.setPreferredSize(new Dimension(46, 40));
- 
+
         JPanel tombolWrap = new JPanel(new BorderLayout());
         tombolWrap.setOpaque(false);
         tombolWrap.add(tombol, BorderLayout.SOUTH);
- 
+
         JPanel info = new JPanel(new BorderLayout(10, 0));
         info.setOpaque(false);
         info.add(teks, BorderLayout.CENTER);
         info.add(tombolWrap, BorderLayout.EAST);
- 
+
         kartu.add(fotoWrap, BorderLayout.NORTH);
         kartu.add(info, BorderLayout.CENTER);
     }
 
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

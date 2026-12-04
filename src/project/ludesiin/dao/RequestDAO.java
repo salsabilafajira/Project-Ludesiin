@@ -1,4 +1,3 @@
-
 package project.ludesiin.dao;
 // ==========================================================
 // CLASS REQUEST DAO
@@ -24,7 +23,6 @@ package project.ludesiin.dao;
 // ==========================================================
 // 1. IMPORT PACKAGE DAN LIBRARY
 // ==========================================================
-
 // Mengimpor class DatabaseConnection dari package database.
 //
 // Class DatabaseConnection merupakan class yang sebelumnya
@@ -33,7 +31,6 @@ package project.ludesiin.dao;
 // Method getConnection() digunakan untuk memperoleh
 // koneksi database yang dapat digunakan oleh RequestDAO.
 import project.ludesiin.database.DatabaseConnection;
-
 
 // ==========================================================
 // IMPORT LIBRARY JAVA
@@ -107,11 +104,9 @@ import java.util.ArrayList;
 // ArrayList tertentu.
 import java.util.List;
 
-
 // ==========================================================
 // 2. DEKLARASI CLASS
 // ==========================================================
-
 // Keyword public berarti class dapat diakses oleh class lain
 // selama berada dalam jangkauan package yang diizinkan.
 //
@@ -127,7 +122,6 @@ public class RequestDAO {
     // ======================================================
     // 3. CONSTRUCTOR
     // ======================================================
-
     // Constructor merupakan bagian khusus dari class
     // yang dijalankan ketika objek RequestDAO dibuat.
     //
@@ -141,16 +135,13 @@ public class RequestDAO {
     //
     // Keyword public membuat constructor dapat dipanggil
     // dari class lain, misalnya C__NotifikasiPemilik.
-
     public RequestDAO() {
         // Constructor belum membutuhkan proses tambahan.
     }
 
-
     // ======================================================
     // 4. METHOD MENGAMBIL REQUEST BERDASARKAN OWNER
     // ======================================================
-
     // Method getRequestsByOwner() digunakan untuk mengambil
     // seluruh permintaan makanan yang ditujukan kepada owner
     // tertentu dari database MySQL.
@@ -173,13 +164,11 @@ public class RequestDAO {
     //
     // Artinya mengambil permintaan yang berkaitan dengan
     // owner yang memiliki ID 1.
-
     public List<Request> getRequestsByOwner(int ownerId) {
 
         // --------------------------------------------------
         // 4.1 MEMBUAT WADAH PENAMPUNG DATA
         // --------------------------------------------------
-
         // Variabel requestList bertipe List<Request>.
         //
         // List<Request> berarti kumpulan data yang hanya
@@ -194,14 +183,11 @@ public class RequestDAO {
         //
         // Setiap data hasil query yang berhasil dibaca
         // nantinya akan dimasukkan ke dalam requestList.
-
         List<Request> requestList = new ArrayList<>();
-
 
         // --------------------------------------------------
         // 4.2 MENYUSUN QUERY SQL
         // --------------------------------------------------
-
         // Variabel sql bertipe String karena berisi
         // perintah SQL dalam bentuk teks.
         //
@@ -219,17 +205,14 @@ public class RequestDAO {
         //
         // Alias digunakan agar penulisan query lebih singkat
         // dan nama kolom dari tabel berbeda tidak membingungkan.
-
-        String sql =
-                "SELECT r.id, r.donation_id, r.recipient_id, " +
-                "r.quantity, r.status, r.created_at, " +
-                "u.name AS recipient_name, " +
-                "d.food_name " +
-
-                // Mengambil data utama dari tabel request.
-                "FROM requests r " +
-
-                // Menghubungkan request dengan users.
+        String sql
+                = "SELECT r.id, r.donation_id, r.recipient_id, "
+                + "r.quantity, r.status, r.created_at, "
+                + "u.name AS recipient_name, "
+                + "d.food_name "
+                + // Mengambil data utama dari tabel request.
+                "FROM requests r "
+                + // Menghubungkan request dengan users.
                 //
                 // r.recipient_id merupakan ID pengguna
                 // yang mengajukan permintaan.
@@ -238,9 +221,8 @@ public class RequestDAO {
                 //
                 // JOIN ini digunakan untuk mendapatkan nama
                 // recipient melalui kolom u.name.
-                "JOIN users u ON r.recipient_id = u.id " +
-
-                // Menghubungkan request dengan donations.
+                "JOIN users u ON r.recipient_id = u.id "
+                + // Menghubungkan request dengan donations.
                 //
                 // r.donation_id merupakan ID donasi
                 // yang diminta oleh recipient.
@@ -249,9 +231,8 @@ public class RequestDAO {
                 //
                 // JOIN ini digunakan untuk mendapatkan nama
                 // makanan melalui kolom d.food_name.
-                "JOIN donations d ON r.donation_id = d.id " +
-
-                // Memfilter data berdasarkan ID owner.
+                "JOIN donations d ON r.donation_id = d.id "
+                + // Memfilter data berdasarkan ID owner.
                 //
                 // d.id_owner merupakan ID pemilik donasi.
                 //
@@ -260,20 +241,17 @@ public class RequestDAO {
                 //
                 // Dengan kondisi ini, owner hanya melihat
                 // permintaan yang berkaitan dengan donasinya.
-                "WHERE d.owner_id = ? " +
-
-                // Mengurutkan permintaan berdasarkan waktu dibuat.
+                "WHERE d.owner_id = ? "
+                + // Mengurutkan permintaan berdasarkan waktu dibuat.
                 //
                 // DESC berarti descending atau urutan menurun.
                 //
                 // Artinya, permintaan terbaru ditampilkan lebih dulu.
                 "ORDER BY r.created_at ASC";
 
-
         // --------------------------------------------------
         // 4.3 MEMBUAT KONEKSI DAN MENJALANKAN QUERY
         // --------------------------------------------------
-
         // try-with-resources merupakan mekanisme Java
         // untuk mengelola objek yang harus ditutup setelah dipakai.
         //
@@ -291,19 +269,14 @@ public class RequestDAO {
         //
         // Ketika blok try selesai, Connection dan
         // PreparedStatement akan ditutup secara otomatis.
-
         try (
-            Connection connection =
-                    DatabaseConnection.getConnection();
-
-            PreparedStatement statement =
-                    connection.prepareStatement(sql)
-        ) {
+                Connection connection
+                = DatabaseConnection.getConnection(); PreparedStatement statement
+                = connection.prepareStatement(sql)) {
 
             // ------------------------------------------------
             // 4.4 MENGISI PARAMETER QUERY
             // ------------------------------------------------
-
             // Method setInt() digunakan untuk mengisi
             // parameter SQL dengan nilai bertipe int.
             //
@@ -317,14 +290,11 @@ public class RequestDAO {
             // getRequestsByOwner(3);
             //
             // Maka tanda tanya (?) akan diisi dengan angka 3.
-
             statement.setInt(1, ownerId);
-
 
             // ------------------------------------------------
             // 4.5 MENJALANKAN QUERY SELECT
             // ------------------------------------------------
-
             // executeQuery() digunakan untuk menjalankan
             // perintah SQL SELECT.
             //
@@ -335,13 +305,11 @@ public class RequestDAO {
             //
             // try-with-resources digunakan kembali agar
             // ResultSet ditutup secara otomatis setelah selesai.
-
             try (ResultSet result = statement.executeQuery()) {
 
                 // --------------------------------------------
                 // 4.6 MEMBACA HASIL QUERY
                 // --------------------------------------------
-
                 // Method next() digunakan untuk berpindah
                 // ke baris berikutnya dalam ResultSet.
                 //
@@ -352,13 +320,11 @@ public class RequestDAO {
                 //
                 // Perulangan while digunakan karena jumlah
                 // permintaan yang diperoleh tidak selalu sama.
-
                 while (result.next()) {
 
                     // ----------------------------------------
                     // 4.7 MEMBUAT OBJEK REQUEST
                     // ----------------------------------------
-
                     // Setiap baris hasil query diubah menjadi
                     // satu objek Request.
                     //
@@ -371,43 +337,31 @@ public class RequestDAO {
                     // result.getString() digunakan untuk mengambil
                     // data kolom yang bertipe teks atau tanggal
                     // yang dibaca sebagai String.
-
                     Request request = new Request(
-
                             // Mengambil ID permintaan.
                             result.getInt("id"),
-
                             // Mengambil ID donasi.
                             result.getInt("donation_id"),
-
                             // Mengambil ID recipient.
                             result.getInt("recipient_id"),
-
                             // Mengambil jumlah makanan yang diminta.
                             result.getInt("quantity"),
-
                             // Mengambil status permintaan.
                             result.getString("status"),
-
                             // Mengambil nama recipient dari tabel users.
                             // Nama ini berasal dari alias recipient_name.
                             result.getString("recipient_name"),
-
                             // Mengambil nama makanan dari tabel donations.
                             result.getString("food_name"),
-
                             // Mengambil waktu ketika request dibuat.
                             // Kolom created_at dibaca sebagai String
                             // agar sesuai dengan constructor Request.
                             result.getString("created_at")
                     );
-                            
-
 
                     // ----------------------------------------
                     // 4.8 MENAMBAHKAN REQUEST KE ARRAYLIST
                     // ----------------------------------------
-
                     // Method add() digunakan untuk memasukkan
                     // objek Request ke dalam ArrayList.
                     //
@@ -416,25 +370,22 @@ public class RequestDAO {
                     //
                     // Setelah perulangan selesai, requestList
                     // berisi seluruh permintaan milik owner.
-
                     requestList.add(request);
                 }
             }
 
-        // --------------------------------------------------
-        // 4.9 MENANGANI KESALAHAN DATABASE
-        // --------------------------------------------------
-
-        // catch dijalankan ketika terjadi kesalahan SQL.
-        //
-        // Variabel e bertipe SQLException.
-        //
-        // SQLException merupakan objek yang membawa informasi
-        // mengenai kesalahan ketika menjalankan operasi database.
-        //
-        // e.getMessage() digunakan untuk mengambil pesan kesalahan
-        // agar penyebab masalah dapat diketahui.
-
+            // --------------------------------------------------
+            // 4.9 MENANGANI KESALAHAN DATABASE
+            // --------------------------------------------------
+            // catch dijalankan ketika terjadi kesalahan SQL.
+            //
+            // Variabel e bertipe SQLException.
+            //
+            // SQLException merupakan objek yang membawa informasi
+            // mengenai kesalahan ketika menjalankan operasi database.
+            //
+            // e.getMessage() digunakan untuk mengambil pesan kesalahan
+            // agar penyebab masalah dapat diketahui.
         } catch (SQLException e) {
 
             // Menampilkan pesan kesalahan ke Output NetBeans.
@@ -443,11 +394,9 @@ public class RequestDAO {
             );
         }
 
-
         // --------------------------------------------------
         // 4.10 MENGEMBALIKAN HASIL
         // --------------------------------------------------
-
         // Keyword return digunakan untuk mengembalikan
         // nilai dari sebuah method kepada pemanggilnya.
         //
@@ -456,15 +405,12 @@ public class RequestDAO {
         //
         // Jika tidak ada data, method mengembalikan
         // ArrayList kosong, bukan null.
-
         return requestList;
     }
-
 
     // ======================================================
     // 5. METHOD MENGUBAH STATUS REQUEST
     // ======================================================
-
     // Method updateRequestStatus() digunakan untuk mengubah
     // status suatu permintaan makanan di database.
     //
@@ -485,13 +431,11 @@ public class RequestDAO {
     // Parameter:
     // requestId bertipe int untuk menentukan ID permintaan.
     // status bertipe String untuk menentukan status yang baru.
-
     public boolean updateRequestStatus(int requestId, String status) {
 
         // --------------------------------------------------
         // 5.1 MENYUSUN QUERY UPDATE
         // --------------------------------------------------
-
         // Query UPDATE digunakan untuk mengubah data
         // yang sudah tersimpan di dalam tabel request.
         //
@@ -501,15 +445,12 @@ public class RequestDAO {
         // dengan ID yang ditentukan yang diubah.
         //
         // Tanda tanya (?) akan diisi melalui PreparedStatement.
-
-        String sql =
-                "UPDATE requests SET status = ? WHERE id = ?";
-
+        String sql
+                = "UPDATE requests SET status = ? WHERE id = ?";
 
         // --------------------------------------------------
         // 5.2 MEMBUAT KONEKSI DATABASE
         // --------------------------------------------------
-
         // Connection digunakan untuk memperoleh koneksi MySQL.
         //
         // PreparedStatement digunakan untuk menyiapkan
@@ -517,19 +458,14 @@ public class RequestDAO {
         //
         // Kedua objek akan ditutup otomatis setelah
         // blok try selesai dijalankan.
-
         try (
-            Connection connection =
-                    DatabaseConnection.getConnection();
-
-            PreparedStatement statement =
-                    connection.prepareStatement(sql)
-        ) {
+                Connection connection
+                = DatabaseConnection.getConnection(); PreparedStatement statement
+                = connection.prepareStatement(sql)) {
 
             // ------------------------------------------------
             // 5.3 MENGISI PARAMETER STATUS
             // ------------------------------------------------
-
             // setString() digunakan untuk mengisi parameter
             // SQL dengan nilai bertipe String.
             //
@@ -541,14 +477,11 @@ public class RequestDAO {
             // updateRequestStatus(5, "approved");
             //
             // Maka tanda tanya pertama diisi "approved".
-
             statement.setString(1, status);
-
 
             // ------------------------------------------------
             // 5.4 MENGISI PARAMETER ID REQUEST
             // ------------------------------------------------
-
             // setInt() digunakan untuk mengisi parameter
             // SQL dengan nilai bertipe int.
             //
@@ -560,14 +493,11 @@ public class RequestDAO {
             // updateRequestStatus(5, "approved");
             //
             // Maka tanda tanya kedua diisi angka 5.
-
             statement.setInt(2, requestId);
-
 
             // ------------------------------------------------
             // 5.5 MENJALANKAN QUERY UPDATE
             // ------------------------------------------------
-
             // executeUpdate() digunakan untuk menjalankan
             // perintah SQL yang mengubah data.
             //
@@ -579,14 +509,11 @@ public class RequestDAO {
             //
             // Variabel rowsUpdated bertipe int karena
             // jumlah baris yang berubah berupa bilangan bulat.
-
             int rowsUpdated = statement.executeUpdate();
-
 
             // ------------------------------------------------
             // 5.6 MEMERIKSA HASIL UPDATE
             // ------------------------------------------------
-
             // Operator > digunakan untuk membandingkan nilai.
             //
             // Jika rowsUpdated lebih besar dari 0,
@@ -597,32 +524,48 @@ public class RequestDAO {
             //
             // Nilai tersebut langsung dikembalikan
             // kepada bagian yang memanggil method.
-
             return rowsUpdated > 0;
 
-
-        // --------------------------------------------------
-        // 5.7 MENANGANI KESALAHAN UPDATE
-        // --------------------------------------------------
-
-        // Jika terjadi kesalahan SQL, program masuk
-        // ke blok catch untuk menangani kesalahan tersebut.
-
+            // --------------------------------------------------
+            // 5.7 MENANGANI KESALAHAN UPDATE
+            // --------------------------------------------------
+            // Jika terjadi kesalahan SQL, program masuk
+            // ke blok catch untuk menangani kesalahan tersebut.
         } catch (SQLException e) {
 
             // Menampilkan pesan kesalahan update
             // pada Output NetBeans agar mudah diperiksa.
-
             System.out.println(
                     "Gagal mengubah status request: " + e.getMessage()
             );
 
             // Mengembalikan false karena proses update gagal.
-
             return false;
         }
     }
 
+    // Penerima mengajukan permintaan (status awal WAITING).
+    public boolean tambahRequest(int donationId, int recipientId,
+            int quantity, String jamAmbil) {
+
+        String sql = "INSERT INTO requests "
+                + "(donation_id, recipient_id, quantity, status, pickup_time) "
+                + "VALUES (?, ?, ?, 'WAITING', ?)";
+
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, donationId);
+            statement.setInt(2, recipientId);
+            statement.setInt(3, quantity);
+            statement.setString(4, jamAmbil);
+
+            return statement.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Gagal menambahkan request: " + e.getMessage());
+            return false;
+        }
+    }
 // ==========================================================
 // AKHIR CLASS REQUEST DAO
 // ==========================================================
